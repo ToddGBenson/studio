@@ -1,0 +1,36 @@
+{
+  "name": "studio",
+  "private": true,
+  "license": "Apache-2.0",
+  "version": "1.0.0",
+  "description": "Studio \u2014 chords, scales, arpeggios and progressions for guitar, bass and keys",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "svelte-check --tsconfig ./tsconfig.json",
+    "format": "prettier --write \"src/**/*.{ts,svelte}\" \"tests/*.ts\" \"tools/*.ts\" \"*.{ts,js,json}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,svelte}\" \"tests/*.ts\" \"tools/*.ts\" \"*.{ts,js,json}\"",
+    "test:full": "vitest run --mode full",
+    "deploy:pages": "npm run build && npx --yes wrangler@4.177.0 pages deploy dist --project-name studio --branch main --commit-dirty=true"
+  },
+  "devDependencies": {
+    "@fontsource/instrument-sans": "^5.3.1",
+    "@fontsource/sofia-sans-condensed": "^5.3.1",
+    "@sveltejs/ts-content-mapper": "^0.2.1",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@types/node": "^26.6.12",
+    "cmu-pronouncing-dictionary": "^3.0.0",
+    "prettier": "^3.10.3",
+    "prettier-plugin-svelte": "^4.2.0",
+    "svelte": "^5.61.1",
+    "svelte-check": "^4.8.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2",
+    "word-list": "^4.1.0"
+  }
+}

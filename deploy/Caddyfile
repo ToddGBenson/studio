@@ -1,0 +1,34 @@
+# Serves the built site. SITE_ADDRESS decides how:
+#   studio.toddbenson.net  -> Caddy gets and renews the HTTPS certificate itself (needs ports 80 and 443 reachable from the internet)
+#   :80                    -> plain HTTP, for running behind a reverse proxy or tunnel that already provides HTTPS
+{$SITE_ADDRESS::80} {
+	root * /srv
+	encode zstd gzip
+
+	# the site is read-only: anything but a plain fetch is refused, and a request may not carry a body
+	@notread not method GET HEAD
+	respond @notread 405
+	request_body {
+		max_size 1KB
+	}
+
+	# the Netlify-style headers file is part of the build, but is of no use to a visitor
+	@internal path /_headers
+	respond @internal 404
+
+	header {
+		Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy no-referrer
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+		Cross-Origin-Opener-Policy same-origin
+		Cross-Origin-Resource-Policy same-origin
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		# the built files keep the same names from one release to the next, so browsers must check for a new copy each time
+		Cache-Control no-cache
+		-Server
+	}
+
+	file_server
+}

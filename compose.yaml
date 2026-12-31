@@ -1,0 +1,25 @@
+# Studio on its own: Caddy answers on ports 80 and 443 and gets the HTTPS certificate for the address itself.
+# Needs: a DNS record for the address pointing at this machine, and ports 80 and 443 reachable from the internet.
+#   docker compose up -d --build
+services:
+  studio:
+    build: .
+    image: studio-site
+    restart: unless-stopped
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-studio.toddbenson.net}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - caddy_data:/data       # the certificate lives here: keep this volume
+      - caddy_config:/config
+    read_only: true
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  caddy_data:
+  caddy_config:

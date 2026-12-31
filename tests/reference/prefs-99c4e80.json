@@ -1,0 +1,637 @@
+{
+ "view": "notebook",
+ "inst": "guitar",
+ "tun": {
+  "guitar": "std",
+  "bass": "std4"
+ },
+ "root": "C",
+ "lab": "iv",
+ "frets": 17,
+ "lefty": false,
+ "chord": "maj7",
+ "reg": "all",
+ "sset": "all",
+ "inv": false,
+ "open": true,
+ "ghost": true,
+ "vsel": 0,
+ "kv": "inv0",
+ "scale": "dorian",
+ "spos": "all",
+ "rstart": 5,
+ "rwidth": 5,
+ "ssys": "nps",
+ "sov": true,
+ "arp": "m7",
+ "apos": "0",
+ "aw": 4,
+ "rpat": "updown",
+ "rspeed": "med",
+ "rloop": false,
+ "rswing": 0,
+ "edits": {},
+ "prog": {
+  "key": "C",
+  "mode": "major",
+  "sev": true,
+  "sel": 0,
+  "tempo": 92,
+  "loop": true,
+  "drums": true,
+  "items": [
+   {
+    "semi": 0,
+    "iv": "1",
+    "q": "maj7",
+    "b": 4
+   },
+   {
+    "semi": 9,
+    "iv": "6",
+    "q": "m7",
+    "b": 4
+   },
+   {
+    "semi": 2,
+    "iv": "2",
+    "q": "m7",
+    "b": 4
+   },
+   {
+    "semi": 7,
+    "iv": "5",
+    "q": "7",
+    "b": 4
+   }
+  ],
+  "bass": "rootfifth",
+  "follow": "chords",
+  "from": "I–vi–ii–V turnaround",
+  "libcat": "All",
+  "feel": true,
+  "mtab": "guitar",
+  "ptab": "p-prog",
+  "psel": [
+   "p-prog"
+  ],
+  "parts": {
+   "guitar": {
+    "role": "chords",
+    "comp": "strum",
+    "lead": "arp",
+    "lpat": "updown",
+    "lrate": "2",
+    "lcustom": "1 3 5 8 5 3"
+   },
+   "keys": {
+    "role": "chords",
+    "comp": "pad",
+    "lead": "scale",
+    "lpat": "updown",
+    "lrate": "2",
+    "lcustom": "1 2 3 5 6 5 3 2"
+   }
+  },
+  "mix": {
+   "master": 0.8,
+   "guitar": {
+    "v": 0.75,
+    "m": false,
+    "s": false
+   },
+   "keys": {
+    "v": 0.6,
+    "m": false,
+    "s": false
+   },
+   "bass": {
+    "v": 0.85,
+    "m": false,
+    "s": false
+   },
+   "drums": {
+    "v": 0.8,
+    "m": false,
+    "s": false
+   }
+  }
+ },
+ "imp": {
+  "notes": "chord",
+  "pos": "all",
+  "ahead": true,
+  "pass": true,
+  "lab": "note",
+  "drill": "free",
+  "sheet": "scales",
+  "ref": "auto"
+ },
+ "read": {
+  "mode": "learn",
+  "topic": "notes",
+  "show": "key",
+  "names": true,
+  "pos": "all",
+  "pat": "basic",
+  "count": true,
+  "nums": "names",
+  "ksig": "",
+  "drill": "name",
+  "clef": "both",
+  "range": "staff",
+  "acc": "key",
+  "spots": {}
+ },
+ "write": {
+  "half": "prog",
+  "pidea": "tritone",
+  "sidea": "motif",
+  "motif": [
+   {
+    "s": 2,
+    "l": 2,
+    "d": 2
+   },
+   {
+    "s": 4,
+    "l": 2,
+    "d": 4
+   },
+   {
+    "s": 6,
+    "l": 2,
+    "d": 5
+   },
+   {
+    "s": 8,
+    "l": 6,
+    "d": 4
+   }
+  ],
+  "xf": "seqdown",
+  "len": "2",
+  "arc": "build"
+ },
+ "shop": "write",
+ "jam": {
+  "form": "",
+  "keyIn": "usual",
+  "role": "lead",
+  "band": "all",
+  "tlen": "4",
+  "first": "you",
+  "answer": "auto",
+  "under": "band",
+  "members": {
+   "drums": "auto",
+   "bass": "auto",
+   "keys": "auto",
+   "guitar": "auto",
+   "lead": "auto"
+  },
+  "order": [
+   "you",
+   "keys"
+  ],
+  "shape": [
+   {
+    "on": true,
+    "len": "auto",
+    "level": 2
+   },
+   {
+    "on": true,
+    "len": "auto",
+    "level": 3
+   },
+   {
+    "on": true,
+    "len": "auto",
+    "level": 3
+   },
+   {
+    "on": true,
+    "len": "auto",
+    "level": 4
+   },
+   {
+    "on": true,
+    "len": "auto",
+    "level": 5
+   },
+   {
+    "on": true,
+    "len": "auto",
+    "level": 1
+   },
+   {
+    "on": true,
+    "len": "auto",
+    "level": 4
+   },
+   {
+    "on": true,
+    "len": "auto",
+    "level": 4
+   }
+  ],
+  "count": 0,
+  "ending": "home",
+  "choruses": 0,
+  "open": []
+ },
+ "nb": {
+  "tool": "meter",
+  "word": "stone",
+  "drafts": [
+   {
+    "name": "Song 1",
+    "text": "",
+    "rhymes": []
+   },
+   {
+    "name": "Mill song",
+    "text": "The moon was low above the hill\nThe water turned the wheel\n\nChorus\nHold on, hold on\nThe river knows the way\n\nThe miller slept beside the door\nAnd dreamed about the sea\n\n[Bridge]\nNobody asked the stones",
+    "rhymes": [
+     "hill",
+     "still",
+     "don't"
+    ]
+   },
+   {
+    "name": "Untitled waltz",
+    "text": "One line only",
+    "rhymes": [
+     "line"
+    ]
+   }
+  ],
+  "cur": 1,
+  "titles": [
+   {
+    "t": "Low Tide",
+    "star": true,
+    "note": "slow one"
+   },
+   {
+    "t": "The Kettle Remembers",
+    "star": false,
+    "note": ""
+   }
+  ]
+ },
+ "ex": {
+  "drums": false,
+  "hand": "l",
+  "pick": {},
+  "opt": {},
+  "loop": true,
+  "up": false,
+  "by": 4,
+  "every": 2,
+  "top": 120,
+  "log": {}
+ },
+ "groove": {
+  "name": "Rock",
+  "feel": "Drum kit",
+  "steps": 16,
+  "swing": 0,
+  "tempo": 100,
+  "tracks": {
+   "kick": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "snare": [
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0
+   ],
+   "chh": [
+    2,
+    0,
+    1,
+    0,
+    2,
+    0,
+    1,
+    0,
+    2,
+    0,
+    1,
+    0,
+    2,
+    0,
+    1,
+    0
+   ],
+   "ohh": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "ride": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "tom1": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "tom2": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "clap": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rim": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "congah": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "congal": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "bongo": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "shaker": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cowbell": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "clave": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "tamb": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "gtempo": 100,
+ "gkit": "all",
+ "sound": {
+  "guitar": {
+   "preset": "clean",
+   "tone": 50,
+   "sustain": 50,
+   "attack": 50,
+   "drive": 0,
+   "chorus": 25,
+   "reverb": 20,
+   "delay": 0
+  },
+  "bass": {
+   "preset": "finger",
+   "tone": 50,
+   "sustain": 50,
+   "attack": 50,
+   "drive": 0,
+   "chorus": 0,
+   "reverb": 5,
+   "delay": 0
+  },
+  "keys": {
+   "preset": "epiano",
+   "tone": 50,
+   "sustain": 50,
+   "attack": 50,
+   "drive": 0,
+   "chorus": 20,
+   "reverb": 20,
+   "delay": 0
+  },
+  "drums": {
+   "preset": "acoustic",
+   "tone": 50,
+   "sustain": 50,
+   "attack": 50,
+   "drive": 0,
+   "chorus": 0,
+   "reverb": 18,
+   "delay": 0
+  }
+ }
+}

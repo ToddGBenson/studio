@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio</title>
+<meta name="description" content="A practice studio for guitar, bass and keys: chord voicings across the neck, scales, modes and arpeggios by position, chord progressions with a backing band, and a drum machine.">
+<meta name="theme-color" content="#14100d">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Studio">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Chords, scales, arpeggios and progressions for guitar, bass and keys, with a backing band and drum machine.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="claude:search" content="A music practice studio for guitar, bass and keyboard with drums and percussion. Look up chord voicings across the neck in standard, Drop D, Open E, Open G and DADGAD tunings, explore scales, modes and arpeggios by position, build and save your own arpeggios, and write chord progressions with next-chord suggestions and substitutions. Dark fretboard stage with coloured interval dots, plus a step sequencer drum machine.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-view="chords">
+<nav class="rail" id="rail" aria-label="Pages"></nav>
+<div class="col" id="col">
+<div class="sess" id="session" aria-label="Session"></div>
+<div class="kpop" id="kpop" role="dialog" aria-label="Session key: the circle of fifths, mode and tempo" hidden></div>
+<div class="vpop" id="vpop" role="dialog" aria-label="Chord: voicing, ideas, build from the key, scales and next steps" hidden></div>
+
+<section class="stage" aria-label="Instrument">
+  <div id="shoptop" hidden></div>
+  <div id="imptop" hidden></div>
+  <div class="roots scroll" id="roots"></div>
+  <div class="head" id="head"></div>
+  <div class="tp" id="transport" aria-label="Transport"></div>
+  <div id="readtop" hidden></div>
+  <div id="writetop" hidden></div>
+  <div id="nbtop" hidden></div>
+  <div id="smtop" hidden></div>
+  <div id="sheetbar" hidden></div>
+  <div id="extop" hidden></div>
+  <div class="instwrap scroll" id="instwrap">
+    <div id="neck"></div>
+    <div id="keys" hidden></div>
+    <div id="vbig" class="vbig" hidden></div>
+  </div>
+  <div id="sheetunder" hidden></div>
+  <div id="exunder" hidden></div>
+  <div id="implegend" hidden></div>
+  <div id="readunder" hidden></div>
+  <p id="writeunder" hidden></p>
+  <div id="impref" hidden></div>
+  <div id="seq" hidden></div>
+  <div class="under" id="under" hidden></div>
+  <div class="mid" id="mid" hidden></div>
+</section>
+
+<section class="drawer" id="drawer" aria-label="Controls">
+  <div class="dgrip" id="dgrip" role="separator" aria-orientation="horizontal" tabindex="0" aria-label="Panel size: drag, or use the up and down arrow keys" title="Drag to resize"><span></span></div>
+  <div class="dtop">
+    <div class="drow"></div>
+  </div>
+  <div class="dbody" id="dbody">
+<main id="panel"><div id="panel-sv" class="pv"></div></main>
+
+<footer class="foot">
+  <p>Tap any dot or key to hear it. On the left, Reference opens Chords, Scales, Arpeggios, Progressions (chord progressions to start from), Notation (notes on the staff, key signatures, rhythm, tab and charts, with drills) and Exercises; the dropdowns above the instrument choose what it shows. Exercises has technique work for each hand on the guitar, the bass, the keys and the drums: choose Left, Right or Both and an exercise, and it is shown on the instrument with its fingering and written out underneath. Play sounds it with a click after a bar counted in, with the note to play lit; Loop goes round, and “Speed up” raises the tempo a little every few times through, up to the tempo you set. Most exercises move to another fret, string or key, and have variations. “Mark done today” keeps the day and your best tempo for that exercise. Stop if anything hurts. On Arpeggios, “New blank” gives an empty neck or keyboard to write an arpeggio of your own on: tap the notes in the order they are played, name it and save it; it is then listed under “My arpeggios”. Rehearsal shows your progression with the band. The <span data-name="shop">Workshop</span> holds the tools and materials for your part, in three parts: Progression has tools that change your progression and say why (substitutions, borrowed chords, question and answer), Solo has a motif and a plan for a solo, and Improvise shows what to play over the progression: the notes to land on, the scale for each chord and the move into the next one, with drills and a reference panel. Repertoire opens Saved, which holds everything you saved (scales, arpeggios, progressions and drum patterns), and the Notebook, which is the songwriter’s: a rhyme bank, a meter check for your lines and a title bank. The strip across the top is your progression: it plays from any page, its key opens the circle of fifths to change key, and a chord chip opens that chord’s voicing, ideas, Build from the key, and scales and next steps (“+ chord” adds chords). At the bottom, Band opens each instrument’s own page (its set-up, its sound and what it plays in the band), the Mix with the four players’ faders, and Jam, where you play with the band: forms to jam on, your role, each member in or out, trading, solos in turn, a long jam, a count-in and an ending. On Scales and Arpeggios a tap switches that note out of the run, or back in; Space plays the run. Arrow keys step through voicings and positions; Space plays progressions and grooves.</p>
+</footer>
+  </div>
+</section>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="./src/main.ts"></script>
+</body>
+</html>

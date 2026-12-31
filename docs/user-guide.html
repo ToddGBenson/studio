@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio user guide</title>
+<meta name="claude:search" content="The user guide for Studio, a practice studio for guitar, bass and keys with drums. It explains every page: chords, scales, arpeggios, notation, exercises, rehearsal with a backing band, the workshop, the songwriter's notebook, the song map, the drum machine, the mix and jam. A long reference manual with a contents list down the side, tables of options and keyboard shortcuts, in Studio's dark wood and orange look.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: Studio's own rail down the left as the contents list, one reading column beside it. */
+:root {
+  color-scheme: light;
+  --bg: #fbfaf7;
+  --panel: #ffffff;
+  --alt: #f2eee8;
+  --ink: #1b1612;
+  --muted: #6b6058;
+  --line: #e3dcd3;
+  --stage: #23170f;
+  --stink: #f6efe6;
+  --stmuted: #c3b4a5;
+  --accent: #ff4a1c;
+  --link: #c2350d;
+  --display: "Sofia Sans Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
+  --body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --c1: #ff4a1c; --c2: #f0a202; --c3: #2f6fe4; --c4: #8b5cf6; --c5: #0f9d8a; --c6: #db4d8f; --c7: #4f5d70;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #12100e; --panel: #1b1815; --alt: #171412; --ink: #efe9e1; --muted: #a79a8f; --line: #302a25;
+    --stage: #0e0a08; --link: #ff7a55;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #12100e; --panel: #1b1815; --alt: #171412; --ink: #efe9e1; --muted: #a79a8f; --line: #302a25;
+  --stage: #0e0a08; --link: #ff7a55;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--body); }
+a { color: var(--link); text-underline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.wrap { display: grid; grid-template-columns: 250px minmax(0, 1fr); min-height: 100%; }
+.toc { background: var(--stage); color: var(--stink); padding: 22px 18px 28px; position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; }
+.toc .brand { font: 800 30px/1 var(--display); color: var(--stink); text-decoration: none; display: block; }
+.toc .brand small { display: block; font: 600 13px/1.3 var(--body); color: var(--stmuted); margin-top: 4px; }
+.toc nav { display: flex; flex-direction: column; gap: 14px; margin-top: 22px; }
+.toc h2 { font: 700 12px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--stmuted); margin: 0 0 6px; }
+.toc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1px; }
+.toc li a { display: block; color: var(--stink); text-decoration: none; padding: 4px 8px; border-radius: 6px; font-size: 14.5px; }
+.toc li a:hover { background: rgba(255,255,255,.08); }
+
+main { padding: 36px max(4vw, 16px) 80px; }
+.doc { max-width: 780px; display: flex; flex-direction: column; gap: 20px; }
+header.top h1 { font: 800 clamp(40px, 6vw, 60px)/1 var(--display); margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+header.top p { color: var(--muted); font-size: 18px; margin: 10px 0 0; max-width: 62ch; }
+section { display: flex; flex-direction: column; gap: 12px; padding-top: 22px; border-top: 1px solid var(--line); }
+section.part { border-top: 3px solid var(--accent); padding-top: 18px; margin-top: 18px; }
+h2 { font: 800 34px/1.1 var(--display); margin: 0; text-wrap: balance; }
+.part > h2 { font-size: 42px; }
+h3 { font: 700 19px/1.3 var(--body); margin: 10px 0 0; text-wrap: balance; }
+h4 { font: 700 15px/1.3 var(--body); margin: 6px 0 0; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+p, ul, ol, dl { margin: 0; max-width: 68ch; }
+ul, ol { padding-left: 22px; display: flex; flex-direction: column; gap: 5px; }
+li > ul { margin-top: 5px; }
+.lead { font-size: 17.5px; color: var(--muted); }
+b.ui { font-weight: 600; background: var(--alt); border: 1px solid var(--line); border-radius: 6px; padding: 0 6px; white-space: nowrap; font-size: .94em; }
+kbd { font: 600 13px/1 var(--body); background: var(--panel); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 3px 7px; white-space: nowrap; }
+code { font: 14px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; background: var(--alt); padding: 1px 5px; border-radius: 4px; }
+.tw { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+table { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 700; background: var(--alt); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+.note { background: var(--alt); border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0; padding: 12px 16px; max-width: 68ch; }
+.note b:first-child { display: block; }
+.dots { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; flex-direction: row; }
+.dots li { display: inline-flex; align-items: center; gap: 7px; background: var(--stage); color: var(--stink); border-radius: 20px; padding: 4px 12px 4px 8px; font-weight: 600; font-size: 14.5px; }
+.dots i { width: 14px; height: 14px; border-radius: 50%; background: var(--k); }
+.steps { counter-reset: s; list-style: none; padding: 0; gap: 10px; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: start; }
+.steps li::before { content: counter(s); font: 800 20px/34px var(--display); width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; text-align: center; }
+.steps li > div { padding-top: 4px; }
+.cols { columns: 2 240px; column-gap: 28px; max-width: none; display: block; }
+.cols li { break-inside: avoid; margin-bottom: 4px; }
+footer.end { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); padding-top: 18px; margin-top: 20px; }
+
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: 1fr; }
+  .toc { position: static; height: auto; padding: 16px; }
+  .toc nav { flex-direction: row; flex-wrap: wrap; gap: 12px 22px; margin-top: 14px; }
+  .toc ul { flex-direction: row; flex-wrap: wrap; gap: 2px; }
+  main { padding-top: 24px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside class="toc">
+  <a class="brand" href="#top">Studio<small>User guide</small></a>
+  <nav aria-label="Contents">
+    <div><h2>Start</h2><ul>
+      <li><a href="#about">What Studio is</a></li>
+      <li><a href="#quick-start">Quick start</a></li>
+      <li><a href="#layout">Finding your way round</a></li>
+      <li><a href="#session">The session</a></li>
+    </ul></div>
+    <div><h2>Reference</h2><ul>
+      <li><a href="#chords">Chords</a></li>
+      <li><a href="#scales">Scales</a></li>
+      <li><a href="#arpeggios">Arpeggios</a></li>
+      <li><a href="#library">Progressions</a></li>
+      <li><a href="#notation">Notation</a></li>
+      <li><a href="#exercises">Exercises</a></li>
+    </ul></div>
+    <div><h2>Playing</h2><ul>
+      <li><a href="#rehearsal">Rehearsal</a></li>
+      <li><a href="#workshop">Workshop</a></li>
+    </ul></div>
+    <div><h2>Repertoire</h2><ul>
+      <li><a href="#saved">Saved</a></li>
+      <li><a href="#notebook">Notebook</a></li>
+      <li><a href="#song-map">Song map</a></li>
+    </ul></div>
+    <div><h2>Band</h2><ul>
+      <li><a href="#instruments">Guitar, Bass, Keys</a></li>
+      <li><a href="#drums">Drums</a></li>
+      <li><a href="#mix">Mix</a></li>
+      <li><a href="#jam">Jam</a></li>
+    </ul></div>
+    <div><h2>Look up</h2><ul>
+      <li><a href="#shortcuts">Keyboard shortcuts</a></li>
+      <li><a href="#data">Your data</a></li>
+      <li><a href="#limits">Limits</a></li>
+      <li><a href="#trouble">If something goes wrong</a></li>
+    </ul></div>
+  </nav>
+</aside>
+
+<main id="top">
+<div class="doc">
+
+<header class="top">
+  <h1>Studio user guide</h1>
+  <p>Everything Studio does, page by page: looking things up, practising, playing with the band, and writing songs.</p>
+</header>
+
+<!-- ============ START ============ -->
+<section id="about">
+  <h2>What Studio is</h2>
+  <p>Studio is a practice studio for guitar, bass and keys, with drums and percussion. It shows chords, scales and arpeggios on a neck or a keyboard, plays your chord progression with a four-piece backing band, teaches written music, drills technique, and gives a songwriter a notebook and a map of the whole song.</p>
+  <ul>
+    <li>It runs in a web browser. There is no account and nothing to install.</li>
+    <li>Every sound is made in the browser. Sound starts the first time you tap something that plays.</li>
+    <li>Everything you save stays in the browser you saved it in. Nothing is sent anywhere. See <a href="#data">Your data</a>.</li>
+  </ul>
+  <p>In this guide, words you see on screen are shown like this: <b class="ui">Play</b>.</p>
+</section>
+
+<section id="quick-start">
+  <h2>Quick start</h2>
+  <ol class="steps">
+    <li><div><b>Choose your instrument.</b> At the bottom of the rail on the left, open <b class="ui">Band</b> and choose <b class="ui">Guitar</b>, <b class="ui">Bass</b> or <b class="ui">Keys</b>. Set the tuning, the number of frets and <b class="ui">Left-handed</b> once; Studio remembers them.</div></li>
+    <li><div><b>Look up a chord.</b> Open <b class="ui">Reference</b>, then <b class="ui">Chords</b>. Tap a root, choose a chord, and step through its voicings with <kbd>←</kbd> and <kbd>→</kbd>.</div></li>
+    <li><div><b>Build a progression.</b> Press <b class="ui">+ Progression</b> on a chord, or <b class="ui">+ chord</b> in the strip across the top. Or open <b class="ui">Reference</b>, <b class="ui">Progressions</b> and press <b class="ui">Load</b> on one of the ready-made ones.</div></li>
+    <li><div><b>Play it with the band.</b> Press <b class="ui">Play</b> in the strip at the top. It works from any page.</div></li>
+    <li><div><b>Play over it.</b> Open <b class="ui">Workshop</b>, then <b class="ui">Improvise</b>, to see which notes to land on over each chord. Or open <b class="ui">Band</b>, <b class="ui">Jam</b> to take a chair in the band.</div></li>
+  </ol>
+</section>
+
+<section id="layout">
+  <h2>Finding your way round</h2>
+  <h3>The rail</h3>
+  <p>The rail runs down the left edge. <b class="ui">Studio</b> at its top goes to Chords.</p>
+  <div class="tw"><table>
+    <tr><th>Entry</th><th>Opens</th></tr>
+    <tr><td><b class="ui">Reference</b></td><td>Chords, Scales, Arpeggios, Progressions, Notation, Exercises</td></tr>
+    <tr><td><b class="ui">Rehearsal</b></td><td>Your progression, played by the band</td></tr>
+    <tr><td><b class="ui">Workshop</b></td><td>Tools for writing a progression, writing a solo, and improvising</td></tr>
+    <tr><td><b class="ui">Repertoire</b></td><td>Saved, Notebook, Song map</td></tr>
+    <tr><td><b class="ui">Band</b> (at the bottom)</td><td>Guitar, Bass, Keys, Drums, Mix, Jam</td></tr>
+    <tr><td><b class="ui">Help</b> (at the bottom, under Band)</td><td>This guide, opened at the section about the page you are on</td></tr>
+  </table></div>
+  <p>Reference, Repertoire and Band fold open when you tap them. The group that holds the current page is lit.</p>
+  <p><b class="ui">Help</b> shows this guide in place of the instrument. Pick another section from its list, or type in <b class="ui">Search the guide</b> to find every section that mentions a word. <b class="ui">Back to …</b> returns to the page you were on, exactly as you left it. Most buttons also show a short description when the pointer rests on them.</p>
+
+  <h3>The page</h3>
+  <ul>
+    <li><b>The session strip</b> across the top is your chord progression. It is on every page. See <a href="#session">The session</a>.</li>
+    <li><b>The stage</b> is the dark area under it. From the top it has a row of roots and dropdowns that choose what is shown, a title with the notes as coloured pills, a transport bar (<b class="ui">Play</b> and everything about how the page plays), and the instrument itself: a neck or a keyboard.</li>
+    <li><b>The panel</b> at the bottom holds extra controls on some pages. Drag its grip to resize it, or focus the grip and press <kbd>↑</kbd> or <kbd>↓</kbd>. Its size is remembered.</li>
+  </ul>
+  <p>Some pages stand in place of the instrument: Progressions, Saved, Mix and the instrument pages. Each has a <b class="ui">Back to …</b> button. <kbd>Esc</kbd> closes them, and so does tapping the same rail entry again.</p>
+
+  <h3>On a phone</h3>
+  <p>The rail lies across the top in one row, and an open group's entries appear in a row under it. The page scrolls, and the panel cannot be resized.</p>
+
+  <h3>Addresses</h3>
+  <p>Most pages have their own address, so you can bookmark them and use the browser's Back button. The address ends with one of: <code>#chords</code>, <code>#scales</code>, <code>#arpeggios</code>, <code>#notation</code>, <code>#exercises</code>, <code>#progressions</code> (Rehearsal), <code>#workshop</code>, <code>#notebook</code>, <code>#songmap</code>, <code>#rhythm</code> (Drums), <code>#mix</code>, <code>#jam</code>. The Progressions library and Saved have no address of their own.</p>
+
+  <h3>Dots on the instrument</h3>
+  <p>Tap any dot or key to hear it. Dots are coloured by their degree; a 9 is coloured like a 2, an 11 like a 4 and a 13 like a 6.</p>
+  <ul class="dots" aria-label="Dot colours by degree">
+    <li><i style="--k:var(--c1)"></i>1 · root</li>
+    <li><i style="--k:var(--c2)"></i>2</li>
+    <li><i style="--k:var(--c3)"></i>3</li>
+    <li><i style="--k:var(--c4)"></i>4</li>
+    <li><i style="--k:var(--c5)"></i>5</li>
+    <li><i style="--k:var(--c6)"></i>6</li>
+    <li><i style="--k:var(--c7)"></i>7</li>
+  </ul>
+  <div class="tw"><table>
+    <tr><th>A dot that is…</th><th>Means</th></tr>
+    <tr><td>Solid</td><td>In the shape on show</td></tr>
+    <tr><td>Faint and smaller</td><td>The same notes elsewhere on the instrument</td></tr>
+    <tr><td>A hollow dashed ring</td><td>A note you switched off</td></tr>
+    <tr><td>Ringed in white</td><td>A highlighted note, such as a scale's signature note</td></tr>
+    <tr><td>Enlarged with a white ring</td><td>The note sounding now</td></tr>
+  </table></div>
+  <p>The <b class="ui">Dots</b> choice at the end of the transport bar sets what is written on them: <b class="ui">Notes</b>, <b class="ui">Intervals</b>, <b class="ui">Fingers</b> (guitar and bass: 1 index, 2 middle, 3 ring, 4 little finger, o open string) or <b class="ui">Order</b> (Scales and Arpeggios: the notes numbered low to high). Fingers are shown for one position at a time.</p>
+</section>
+
+<section id="session">
+  <h2>The session</h2>
+  <p class="lead">The session is your working progression with its key, mode and tempo. The strip across the top shows it on every page, and the whole of Studio follows it.</p>
+
+  <h3>The strip</h3>
+  <ul>
+    <li><b class="ui">Session</b>, at the left, shows the key and tempo, for example “C major · 92 bpm”. It opens the <a href="#key-pop">key pop-up</a>.</li>
+    <li><b>Chord chips</b>, one for each chord, show the chord name with its Roman numeral under it. Tap a chip to open the <a href="#chord-pop">chord pop-up</a>; tap it again to close. The chord sounding is lit. “your shape” marks a chord whose fingering you chose yourself.</li>
+    <li><b class="ui">+ chord</b> opens the chord pop-up ready to add chords from the key.</li>
+    <li><b class="ui">Play</b> / <b class="ui">Stop</b> plays the progression with the band.</li>
+    <li><b class="ui">Loop</b> goes round until you stop it. It starts switched on.</li>
+    <li><b class="ui">Follow …</b> (Rehearsal only) chooses what the instrument shows while the band plays: the chords, the lead run, or the bass line.</li>
+    <li><b class="ui">Export MIDI</b> saves the progression as MIDI files. See <a href="#midi">MIDI export</a>.</li>
+  </ul>
+  <p>On the Scales page each chip is marked with a ✓ when every note of the chord is in the scale on show.</p>
+  <p>While a song from the <a href="#song-map">Song map</a> is playing, the strip follows the song instead: the chips show the chords of the section sounding, and a small map under them shows the sections, where the band is, and a <b class="ui">Stop the song</b> button.</p>
+
+  <h3 id="key-pop">The key pop-up</h3>
+  <ul>
+    <li><b>The circle of fifths.</b> Major keys are on the outside and their relative minors inside. Tap a slice to set the session key. The chords in the strip move with it.</li>
+    <li>The circle can show the <b class="ui">Chords in key</b> or the key's <b class="ui">Signature</b>.</li>
+    <li><b class="ui">Mode</b>: Major, Natural minor, Harmonic minor, Dorian, Mixolydian, Lydian, Phrygian.</li>
+    <li><b class="ui">Tempo</b>: 50 to 200 bpm. This one tempo is used by Rehearsal, the Workshop, the Mix and Jam.</li>
+    <li><b class="ui">Done</b> or <kbd>Esc</kbd> closes it.</li>
+  </ul>
+
+  <h3 id="chord-pop">The chord pop-up</h3>
+  <p>The header names the chord and its place, for example “chord 2 of 4 in C major”. <b class="ui">←</b> and <b class="ui">→</b> move to the chord before or after and sound it. <b class="ui">Undo</b> takes back the last change. It has four tabs.</p>
+  <div class="tw"><table>
+    <tr><th>Tab</th><th>What it offers</th></tr>
+    <tr><td><b class="ui">Voicing</b><br>guitar and bass</td><td>Studio picks a shape for each chord that moves smoothly from the one before. Here you can pick your own: choose a neck region (<b class="ui">Whole neck</b>, <b class="ui">Open</b>, <b class="ui">Frets 1–4</b>, <b class="ui">5–8</b>, <b class="ui">9–12</b>, <b class="ui">13+</b>), turn on <b class="ui">Inversions</b>, and tap a diagram. <b class="ui">Automatic</b> hands this chord back to Studio; <b class="ui">All automatic</b> does so for every chord. Your shapes are kept for each instrument and tuning.</td></tr>
+    <tr><td><b class="ui">Ideas</b></td><td><b>What comes next</b>: up to eight chords that could follow, each with a reason. Tap one to insert it after this chord. <b>Substitutes</b>: up to ten, marked <b class="ui">Replace</b> or <b class="ui">Insert before</b>, each with a reason, such as a tritone substitution or the chord's own dominant. Every idea has a play button so you can hear it first.</td></tr>
+    <tr><td><b class="ui">Build from the key</b></td><td>The key's chords laid out in rows: <b>In the key</b>, <b>Borrowed</b> and <b>Secondary dominants</b>. A tap adds the chord after the selected one and sounds it. Choose the <b class="ui">Mode</b>, <b class="ui">Triads</b> or <b class="ui">Sevenths</b>, and move everything with <b class="ui">− ½ step</b> and <b class="ui">+ ½ step</b>.</td></tr>
+    <tr><td><b class="ui">Scales &amp; next steps</b></td><td>The scales that fit the chord (a tap opens one on Scales), then <b class="ui">Hear the chord</b>, <b class="ui">See the arpeggio</b>, <b class="ui">Open in Chords</b> and <b class="ui">Edit the progression</b>.</td></tr>
+  </table></div>
+  <p>To remove a chord, reorder chords or change how many beats each lasts, use the cards on <a href="#rehearsal">Rehearsal</a>.</p>
+
+  <h3 id="midi">MIDI export</h3>
+  <p><b class="ui">Export MIDI</b> downloads one zip file, named after the progression with its key, mode and tempo. Unzip it and drag the files into Ableton Live or any other music software.</p>
+  <ul>
+    <li>One file holds all the parts. Then there is one file each for Chords, Guitar, Keys, Bass and Drums.</li>
+    <li>Chords is a reference track of held chords. The other four are exactly what the band plays now: rhythms, runs, the bass line, and the groove with its swing. Drums use the General MIDI drum notes.</li>
+    <li>A part that is muted or sitting out is left out.</li>
+    <li>Every file carries the tempo and each chord's name as a marker. It is one pass of the progression, ending on a bar line so that clips loop cleanly.</li>
+  </ul>
+</section>
+
+<!-- ============ REFERENCE ============ -->
+<section class="part" id="reference">
+  <h2>Reference</h2>
+  <p class="lead">Six pages for looking things up and for practice. On Chords, Scales and Arpeggios the stage starts with <b class="ui">Root</b> and twelve buttons. Tap the lit root again to switch its spelling, for example from C♯ to D♭.</p>
+</section>
+
+<section id="chords">
+  <h2>Chords</h2>
+  <p>Every way to play a chord on your instrument. A large diagram shows the voicing chosen, with its fret numbers, such as x32000.</p>
+  <h3>Choosing</h3>
+  <ul>
+    <li><b class="ui">Chord</b>: the chord type, in four groups.
+      <ul>
+        <li><b>Triads:</b> major, minor, dim, aug, sus2, sus4, 5 (power chord)</li>
+        <li><b>Sixths and adds:</b> 6, m6, add9, m(add9), 6/9</li>
+        <li><b>Sevenths:</b> maj7, 7, m7, m7♭5, dim7, m(maj7), 7sus4, 7♯5, maj7♯5</li>
+        <li><b>Extended and altered:</b> 9, maj9, m9, 7♭9, 7♯9, 11, m11, maj7♯11, 13</li>
+      </ul></li>
+    <li><b class="ui">Neck region</b> (guitar and bass): <b class="ui">Whole neck</b>, <b class="ui">Open</b>, <b class="ui">Frets 1–4</b>, <b class="ui">5–8</b>, <b class="ui">9–12</b>, <b class="ui">13+</b>.</li>
+    <li><b class="ui">Strings</b> (guitar and bass): <b class="ui">Any</b>, or a set of neighbouring strings.</li>
+    <li><b class="ui">Inversions</b> adds voicings with a note other than the root at the bottom. <b class="ui">Open strings</b> allows voicings that use them.</li>
+  </ul>
+  <h3>Buttons</h3>
+  <ul>
+    <li><b class="ui">Play</b> sounds the voicing.</li>
+    <li><b class="ui">←</b> and <b class="ui">→</b> step through the voicings and play each one (guitar and bass).</li>
+    <li><b class="ui">Arpeggio</b> opens the same chord on the Arpeggios page.</li>
+    <li><b class="ui">+ Progression</b> adds the chord to the end of your progression.</li>
+  </ul>
+  <h3>Under the diagram</h3>
+  <ul>
+    <li><b>Guitar and bass:</b> every voicing in the current tuning as a grid of small diagrams, up to 96. Tap one to hear it and show it large.</li>
+    <li><b>Keys:</b> <b class="ui">Keyboard voicings</b>: root position, each inversion, <b class="ui">Drop 2</b> for four-note chords, <b class="ui">Left-hand root + right hand</b>, and <b class="ui">Shell (root · 3rd · 7th)</b> where the chord has one.</li>
+    <li><b>Scales that fit</b> the chord. A tap opens that scale on Scales.</li>
+  </ul>
+  <p>If nothing matches your choices, try another neck region or string set, or turn on Inversions.</p>
+</section>
+
+<section id="scales">
+  <h2>Scales</h2>
+  <p>Scales and modes across the instrument, by position, with a player that runs them in patterns.</p>
+  <h3>The scales</h3>
+  <ul>
+    <li><b>Modes of the major scale:</b> Major (Ionian), Dorian, Phrygian, Lydian, Mixolydian, Natural minor (Aeolian), Locrian</li>
+    <li><b>Pentatonic and blues:</b> Major pentatonic, Minor pentatonic, Blues (minor), Major blues</li>
+    <li><b>Minor family:</b> Harmonic minor, Melodic minor (jazz), Phrygian dominant, Lydian dominant, Altered (super-Locrian)</li>
+    <li><b>Exotic and symmetric:</b> Hungarian minor, Double harmonic, Hirajoshi, Whole tone, Diminished (half–whole), Diminished (whole–half), Bebop dominant</li>
+  </ul>
+  <p>A strip under the title gives the formula: each degree and the step to the next (W whole, H half). Where a scale has a signature note, the note that gives it its sound, that note is ringed.</p>
+  <h3>Positions and fingerings</h3>
+  <ul>
+    <li><b class="ui">Fingering</b> (guitar only):
+      <ul>
+        <li><b class="ui">Positions</b>: three notes on each string, or the five boxes for pentatonic and blues scales.</li>
+        <li><b class="ui">CAGED</b>: five shapes built round the open C, A, G, E and D chords. Standard tuning only.</li>
+        <li><b class="ui">Segovia</b>: Segovia's fingerings for the major and minor scales over two or three octaves, in standard tuning. The minor goes up as the melodic minor and comes down as the natural minor. Other scales get fingerings in his style.</li>
+      </ul></li>
+    <li>The dropdown beside it chooses <b class="ui">Whole neck</b>, one position, or <b class="ui">Fret range</b>. Fret range gives two sliders under the neck: <b class="ui">From fret</b> and <b class="ui">Width</b> (3 to 7 frets).</li>
+    <li><b class="ui">Show overlay</b> (CAGED and Segovia) draws the shape boxes, or the route the hand takes with its start circled.</li>
+    <li><b>Bass</b> has plain positions. <b>Keys</b> lights one octave from the root, with the scale shown faintly over the rest of the keyboard.</li>
+  </ul>
+  <h3>Playing the run</h3>
+  <ul>
+    <li><b class="ui">Play</b> / <b class="ui">Stop</b>, or <kbd>Space</kbd>. The note sounding lights up.</li>
+    <li><b class="ui">Pattern</b>: Up &amp; down, Up, Down, Down &amp; up, In 3rds, Groups of 3, Groups of 4, Pedal on the root, Alberti, Octave leap, In 4ths, In 6ths, Random.</li>
+    <li><b class="ui">Speed</b>: Slow, Medium, Fast.</li>
+    <li><b class="ui">Swing</b>: Straight, Light swing, Medium swing, Triplet swing.</li>
+    <li><b class="ui">Loop</b> goes round.</li>
+    <li><b class="ui">←</b> and <b class="ui">→</b> step through the positions.</li>
+  </ul>
+  <h3>Switching notes in and out</h3>
+  <p>Tap a lit dot to leave it out of the run. It becomes a hollow ring and is silent. Tap it again, or tap any faint dot of the scale, to put it in. <b class="ui">All notes on</b> appears once you have changed something and puts everything back. Your changes are remembered for each shape.</p>
+</section>
+
+<section id="arpeggios">
+  <h2>Arpeggios</h2>
+  <p>Chord tones played one at a time. The page works like Scales, with the same Play, Pattern, Speed, Swing, Loop and note switching.</p>
+  <ul>
+    <li><b class="ui">Arpeggio</b>: every chord type from the Chords page, then the ones you made yourself under <b>Your arpeggios</b> (built from intervals) and <b>My arpeggios</b> (written note by note).</li>
+    <li><b class="ui">Position</b> (guitar and bass): <b class="ui">Whole neck</b>, or one position for each chord tone.</li>
+    <li><b class="ui">Shape width</b>: 4, 5, 6 or 7 frets.</li>
+    <li><b class="ui">Chord voicings</b> opens the chord on the Chords page.</li>
+  </ul>
+  <h3>Writing your own arpeggio</h3>
+  <ol>
+    <li>Press <b class="ui">New blank</b>. You get an empty neck or keyboard.</li>
+    <li>Tap the notes in the order they are played. Tap the last note again to take it off. <b class="ui">Undo last</b> and <b class="ui">Clear</b> are above the instrument.</li>
+    <li>The notes are listed in order under the instrument. Tap one to <b class="ui">Make it the root</b>, give it a <b class="ui">Finger</b>, or <b class="ui">Remove</b> it. The first note is the root until you choose another. The title tells you what the notes spell.</li>
+    <li>Type a <b class="ui">Name</b> and press <b class="ui">Save</b>. You need at least two notes.</li>
+  </ol>
+  <p>A saved arpeggio is listed under <b>My arpeggios</b> and moves with the root. You can <b class="ui">Edit or rename</b>, <b class="ui">Duplicate</b> or <b class="ui">Delete</b> it. If it was written for another instrument or tuning, Studio says so and offers a button to set the instrument up for it.</p>
+  <h3>Building one from intervals</h3>
+  <p>On <a href="#saved">Saved</a>, press <b class="ui">+ Build an arpeggio</b>. Name it, switch on the intervals you want (from ♭2 to 13; the root is always in), and press <b class="ui">Save arpeggio</b>. It then appears under <b>Your arpeggios</b> and works at any root and position.</p>
+</section>
+
+<section id="library">
+  <h2>Progressions</h2>
+  <p>A library of more than a hundred chord progressions to start from, shown in the session key. Change the key and they follow.</p>
+  <ul>
+    <li><b>Search</b> by name, style, mode or numeral, for example “blues”, “ii7” or “Dorian”. It also searches what you saved.</li>
+    <li><b>Style chips:</b> All, Pop, Rock, Blues, Jazz, Soul &amp; gospel, Funk, Folk &amp; country, Latin, Minor &amp; cinematic, Modal, Classical, Metal.</li>
+    <li>Each card shows the name, its style, mode and length, the Roman numerals and the chord names. The play button lets you listen. <b class="ui">Load</b> replaces your progression and takes you to Rehearsal. <b class="ui">Append</b> adds it to the end of yours.</li>
+    <li><b class="ui">Load with its feel</b> also sets the drum groove, bass line, chord rhythm and tempo that suit the progression.</li>
+    <li><b>Yours</b>, at the top, lists your saved progressions, scales and arpeggios, and grooves.</li>
+  </ul>
+</section>
+
+<section id="notation">
+  <h2>Notation</h2>
+  <p>How written music works, for the instrument you chose under Band, in the session key. Guitar reads the treble clef, bass the bass clef, and keys the grand staff. A switch at the top chooses <b class="ui">Learn</b> or <b class="ui">Practise</b>.</p>
+  <h3>Learn</h3>
+  <div class="tw"><table>
+    <tr><th>Topic</th><th>What it shows</th></tr>
+    <tr><td><b class="ui">Notes on the staff</b></td><td>The notes of the key on the staff. Tap a note on the staff, or any fret or key, to hear it and see every place it can be played. <b class="ui">Show</b> narrows it to open strings or ledger-line notes. <b class="ui">Position</b> keeps it inside one hand position. <b class="ui">Note names</b> can be switched off.</td></tr>
+    <tr><td><b class="ui">Key signatures</b></td><td>The signature and scale of the key, with the changed notes picked out, the order of sharps and flats, and the relative minor. Tap a key on the circle of fifths to look at it. <b class="ui">Make … the session key</b> adopts it.</td></tr>
+    <tr><td><b class="ui">Rhythm</b></td><td>Two-bar examples: Quarters and eighths, Dotted quarter, Ties across the beat, Sixteenths, Rests, Three in a bar (3/4). <b class="ui">Counting</b> prints the count under the notes. <b class="ui">Play</b> sounds the example over a click and lights each note. A table gives the note and rest values.</td></tr>
+    <tr><td><b class="ui">Tab and staff</b><br>guitar and bass</td><td>One scale written as staff with tab under it. Change <b class="ui">Position</b> and the staff stays the same while the tab numbers move.</td></tr>
+    <tr><td><b class="ui">Charts and signs</b></td><td>Your progression drawn as a chord chart, with chords as <b class="ui">Names</b>, <b class="ui">Roman numerals</b> or <b class="ui">Nashville numbers</b>. Press Play in the strip and the chord sounding lights up. Below it is a glossary of signs: repeats, endings, D.C., D.S., coda, dynamics, ties, slurs and more.</td></tr>
+  </table></div>
+  <h3>Practise</h3>
+  <ul>
+    <li><b class="ui">Name the note</b>: a note is shown on the staff; tap its name.</li>
+    <li><b class="ui">Find it on the instrument</b>: tap the fret or key that plays the written note. Any place with the right pitch counts.</li>
+    <li><b class="ui">Name the key</b>: a key signature is shown; tap the major key.</li>
+  </ul>
+  <p>The note drills can be set with <b class="ui">Range</b> (on the staff only, or with ledger lines), <b class="ui">Sharps and flats</b> (none, key signature only, or all), <b class="ui">Position</b>, and on keys <b class="ui">Hand</b>.</p>
+  <p>Nothing is timed against you. After each answer Studio shows the right one, and <b class="ui">Next</b> moves on. The tally counts how many were right and how many in a row; it lasts for the visit. Notes you miss or take a few seconds over come back more often and are listed under <b>Slow spots</b>, which is kept between visits. <b class="ui">Reset slow spots</b> clears the list.</p>
+</section>
+
+<section id="exercises">
+  <h2>Exercises</h2>
+  <p>Technique work for each hand on guitar, bass, keys and drums. Each exercise is shown on the instrument with its fingering and written out underneath as staff and tab (grand staff for keys, a sticking grid for drums).</p>
+  <h3>Choosing an exercise</h3>
+  <ul>
+    <li><b class="ui">Instrument</b>: Guitar, Bass, Keys or Drums.</li>
+    <li><b>Hand:</b> <b class="ui">Left</b>, <b class="ui">Right</b> or <b class="ui">Both</b>. On guitar and bass the labels say which hand frets and which picks, and swap on a left-handed instrument. On drums they are <b class="ui">Left leads</b>, <b class="ui">Right leads</b> and <b class="ui">Hands and feet</b>.</li>
+    <li><b class="ui">Exercise</b>: the list for that instrument and hand.</li>
+    <li>Most exercises have variations, and many move: <b class="ui">Start at</b> a fret, <b class="ui">String</b>, or <b class="ui">Key</b>.</li>
+  </ul>
+  <h3>The exercises</h3>
+  <div class="tw"><table>
+    <tr><th>For</th><th>Exercises</th></tr>
+    <tr><td>Guitar and bass, fretting hand</td><td>1-2-3-4 chromatic walk · The 1-2-4 system in low positions (bass) · Finger permutations · The spider · Fixed fingers · Hammer-ons and pull-offs · Trills · Stretches toward the nut · Barre strength (guitar) · Position shifts along one string</td></tr>
+    <tr><td>Guitar, picking hand: fingerstyle</td><td>Arpeggio patterns: p, i, m, a · Sixteen-note sweep across six strings · Alternating i and m (rest stroke) · Tremolo: p, a, m, i · Thumb independence over a steady bass</td></tr>
+    <tr><td>Guitar, picking hand: pick</td><td>Alternate picking on one string · String crossing: inside and outside · String skipping · Economy picking and a three-string sweep</td></tr>
+    <tr><td>Bass, plucking hand</td><td>Strict i-m alternation · Raking when the line goes down · String crossing from a low string · Floating thumb and muting · Octaves · Dead notes</td></tr>
+    <tr><td>Guitar and bass, both hands</td><td>Synchronisation bursts · Scale fragment with set picking (guitar) · Scale and arpeggio fragments (bass)</td></tr>
+    <tr><td>Keys</td><td>Five-finger patterns · Finger independence · Held notes · Trills · Thumb under, fingers over · Scales with standard fingering · Contrary motion · Broken chords and arpeggios · Octaves and hand span · Bass patterns</td></tr>
+    <tr><td>Drums, hands</td><td>Single strokes · Double strokes · Eight on a hand · The paradiddle and its inversions · Double paradiddle and paradiddle-diddle · Accents through a group of four · Flams · Drags · Five-stroke roll · Congas: hand to hand</td></tr>
+    <tr><td>Drums, hands and feet</td><td>Stickings over steady feet · Independence over a steady pattern · Changing the leading hand</td></tr>
+  </table></div>
+  <h3>Playing an exercise</h3>
+  <ul>
+    <li><b class="ui">Play</b> counts in one bar of four clicks, then plays the exercise over a click, with the note to play lit. <kbd>Space</kbd> does the same.</li>
+    <li><b class="ui">Tempo</b>: 30 to 240 bpm. Each exercise starts at a sensible tempo and remembers the one you set.</li>
+    <li><b class="ui">Loop</b> goes round. It starts switched on.</li>
+    <li><b class="ui">Speed up</b> raises the tempo as you loop. Set how much with <b class="ui">Add</b> (+2 to +10 bpm), how often with <b class="ui">Every</b> (every 1, 2, 4 or 8 times through), and the ceiling with <b class="ui">Up to</b>. A line under the controls tells you the current tempo and when the ceiling is reached. Each press of Play starts again from the tempo you set.</li>
+    <li>You can change a variation, the position, string, key or tempo while it plays.</li>
+  </ul>
+  <h3>Reading the page</h3>
+  <ul>
+    <li>Numbers are fretting fingers: 1 index, 2 middle, 3 ring, 4 little finger; o is an open string. On keys 1 is the thumb and 5 the little finger.</li>
+    <li>p, i, m and a are the picking hand's thumb, index, middle and ring fingers. ↓ is a down stroke and ↑ an up stroke.</li>
+    <li>H is a hammer-on, P a pull-off, x a dead note. Ringed dots are fingers that stay down.</li>
+    <li>On drums, R and L are the hands, &gt; is an accent, and small letters are grace notes.</li>
+  </ul>
+  <h3>Keeping track</h3>
+  <p><b class="ui">Mark done today</b>, under the written music, records today's date and the tempo if it is your best for that exercise. It then reads <b class="ui">Done today ✓</b>, and the line beside it shows your best tempo and the day you last did it. Tap again to take today's mark off.</p>
+  <div class="note"><b>Take care.</b> Stop if anything hurts. A stretch should feel like reaching and never like pain. Short sessions do more than long ones. Exercises that load the hand carry their own caution on the page.</div>
+</section>
+
+<!-- ============ PLAYING ============ -->
+<section class="part" id="rehearsal">
+  <h2>Rehearsal</h2>
+  <p class="lead">Your progression with the band. This is where you edit the chords and watch each one as it is played.</p>
+  <h3>At the top of the stage</h3>
+  <ul>
+    <li>Twelve <b class="ui">Key</b> buttons and a <b class="ui">Mode</b> dropdown. Changing the key moves every chord.</li>
+    <li><b class="ui">Hear chord</b>; <b class="ui">Hear the bass line</b> or <b class="ui">Hear the run</b>; <b class="ui">Open in Chords</b>.</li>
+    <li><b class="ui">Swing</b> (Straight, Light, Medium, Triplet) and <b class="ui">Tempo</b> (50 to 200 bpm).</li>
+  </ul>
+  <h3>Your progression</h3>
+  <p>Each chord is a card with its numeral, name and a small diagram of how it is played.</p>
+  <ul>
+    <li><b>Beats:</b> 1, 2, 3, 4, 6 or 8 for each chord.</li>
+    <li><b class="ui">←</b> and <b class="ui">→</b> move a card, or drag it. <b class="ui">×</b> removes it.</li>
+    <li><b class="ui">Undo</b> steps back through your changes (<kbd>Ctrl</kbd>+<kbd>Z</kbd>, up to 60 steps). <b class="ui">Clear</b> empties the progression; Undo brings it back.</li>
+    <li><b class="ui">Browse chord progressions</b> opens the <a href="#library">library</a>.</li>
+    <li><kbd>Space</kbd> plays and stops.</li>
+  </ul>
+  <h3>What the instrument follows</h3>
+  <div class="tw"><table>
+    <tr><th>Follow</th><th>The instrument shows</th></tr>
+    <tr><td>chords</td><td>The shape of the chord sounding, lit as it is played</td></tr>
+    <tr><td>arpeggios or scales</td><td>The lead run over the current chord, with chord tones ringed</td></tr>
+    <tr><td>bass line</td><td>The bass line, numbered in playing order, with the root ringed</td></tr>
+  </table></div>
+  <h3>The band</h3>
+  <p>What each player plays is set on its own page under <a href="#instruments">Band</a>, and the levels on the <a href="#mix">Mix</a>. To play a part yourself, mute that player on the Mix.</p>
+  <h3>Saving a progression</h3>
+  <p>Open <b class="ui">Repertoire</b>, <b class="ui">Saved</b>. In the Progressions column, type a name and press <b class="ui">Save current</b>. It keeps the chords, key, mode and tempo.</p>
+</section>
+
+<section id="workshop">
+  <h2>Workshop</h2>
+  <p class="lead">Tools and materials for your own part, in three tabs: <b class="ui">Progression</b>, <b class="ui">Solo</b> and <b class="ui">Improvise</b>.</p>
+  <p>On Progression and Solo you choose an <b class="ui">Idea</b>. Each is marked as a <b>Tool</b>, which does something, or a <b>Tip</b>, which is to read. Every tool explains its reason in plain words worked out from the actual notes, and shows those notes on the instrument.</p>
+
+  <h3>Progression</h3>
+  <div class="tw"><table>
+    <tr><th>Idea</th><th>What it does</th></tr>
+    <tr><td><b class="ui">Skeleton: home, away, tension, home</b></td><td>Pick one chord for each of four jobs, hear the result, then <b class="ui">Put it in the session</b>.</td></tr>
+    <tr><td><b class="ui">A library progression with one thing changed</b></td><td>Choose a library progression and one change to make to it, then <b class="ui">Load it into the session</b>.</td></tr>
+    <tr><td><b class="ui">Tritone substitution</b></td><td>Swaps a dominant chord for the one a tritone away.</td></tr>
+    <tr><td><b class="ui">Secondary dominant</b></td><td>Approaches a chord with its own dominant.</td></tr>
+    <tr><td><b class="ui">Borrow from the parallel key</b></td><td>Brings in a chord from the major or minor key on the same note.</td></tr>
+    <tr><td><b class="ui">Swap for a relative</b></td><td>Replaces a chord with a relative that shares most of its notes.</td></tr>
+    <tr><td><b class="ui">Pedal point</b></td><td>Keeps the chords and holds the key note in the bass under them.</td></tr>
+    <tr><td><b class="ui">Question and answer: twice as long</b></td><td>Plays the progression twice, with an open ending the first time and a closed one the second. For progressions of up to sixteen bars.</td></tr>
+    <tr><td><b class="ui">Cadences: five ways to end a phrase</b> (tip)</td><td>Authentic, plagal, half, deceptive, and backdoor or modal, each with <b class="ui">Hear it</b>.</td></tr>
+    <tr><td><b class="ui">Common forms</b> (tip)</td><td>12-bar blues, AABA in 32 bars, verse and chorus, a four-chord loop, turnaround, question and answer.</td></tr>
+    <tr><td><b class="ui">The key’s chords and their jobs</b> (tip)</td><td>A table of each chord in the key, its job, and its mode.</td></tr>
+  </table></div>
+  <p>The substitution tools show <b>Before</b> and <b>After</b> rows of chord cards, each marked home, away, tension or colour, with the changed cards picked out. Tap a ringed chord in the Before row to work on that one. <b class="ui">Hear before</b> and <b class="ui">Hear after</b> compare them, and <b class="ui">Apply to the session</b> makes the change. <b class="ui">Undo</b> puts back what was there. When a tool cannot be used on your progression, it says why.</p>
+
+  <h3>Solo</h3>
+  <ul>
+    <li><b class="ui">Motif and development</b>. A two-bar grid. Bar 1 is your motif: tap a cell to add a note and tap a note to remove it, up to six notes. Bar 2 is what the <b class="ui">Then</b> choice makes of it: Repeat, Sequence up, Sequence down, Invert, Retrograde, Displace, Fragment, Augment or Diminish. <b class="ui">Start from</b> offers ready-made motifs, <b class="ui">A tap adds</b> sets the note length, and <b class="ui">Hear both bars</b> plays it.</li>
+    <li><b class="ui">The arc, chorus by chorus</b>. A plan for a four-chorus solo. Choose a <b class="ui">Shape</b> (Slow build; Peak in chorus 3, then land; Start hot, cool, build) and see how busy and how high each chorus should be. <b class="ui">Practise this plan</b> plays the progression four times and lights the chorus you are in.</li>
+    <li><b class="ui">Solo-writing tips</b>. Eight tips, some with a link to a drill that practises them.</li>
+  </ul>
+
+  <h3 id="improvise">Improvise</h3>
+  <p>What to play over the progression, chord by chord.</p>
+  <ul>
+    <li><b>The chord lane</b> has a box for each chord with its scale and the notes to land on. Tap a box to put that chord on the instrument.</li>
+    <li><b>Now</b> gives the scale and target notes for the chord sounding. <b>Next</b> gives the smallest moves into the chord that follows, such as “F down a semitone to E, the 3rd”.</li>
+    <li><b class="ui">Play with the band</b> starts the progression (<kbd>Space</kbd>). The band's own lead run sits out so that you are the soloist.</li>
+    <li><b class="ui">Notes</b> chooses the pool of notes: the scale for each chord, the key's scale, pentatonic, blues, or chord tones only.</li>
+    <li><b class="ui">Position</b> keeps it to one part of the neck. <b class="ui">Dots</b> labels them as plain, notes, degree in the key, or degree of the chord.</li>
+    <li><b class="ui">Look ahead</b> shows the next chord's targets early. <b class="ui">Pass-through notes</b> marks the notes to move through and not rest on.</li>
+  </ul>
+  <div class="tw"><table>
+    <tr><th>Mark on the instrument</th><th>Means</th></tr>
+    <tr><td>Square</td><td>A target: the 3rd or 7th of the chord</td></tr>
+    <tr><td>Ringed circle</td><td>Another chord tone</td></tr>
+    <tr><td>Plain dot</td><td>In the scale, not in the chord</td></tr>
+    <tr><td>Dashed hollow circle</td><td>Pass through, do not rest</td></tr>
+    <tr><td>Dashed outer ring</td><td>A target of the next chord</td></tr>
+    <tr><td>Dark hollow square</td><td>A target missing from the notes chosen: add it</td></tr>
+    <tr><td>Faint</td><td>Outside the position</td></tr>
+  </table></div>
+  <h4>Drills</h4>
+  <ul>
+    <li><b class="ui">Free play</b></li>
+    <li><b class="ui">Target on beat 1</b>: land on a square on the first beat of every chord.</li>
+    <li><b class="ui">Three notes</b>: only the three pentatonic notes that clash with the fewest chords.</li>
+    <li><b class="ui">One string</b> (<b class="ui">One octave</b> on keys).</li>
+    <li><b class="ui">One note, rhythm only</b>: a single note that fits the chords, so all you vary is the rhythm.</li>
+  </ul>
+  <h4>The Reference panel</h4>
+  <p>Six sheets: <b class="ui">Scale per chord</b>, <b class="ui">Targets</b> (a map of the smallest moves through the whole progression), <b class="ui">Mode moods</b>, <b class="ui">Phrasing</b>, <b class="ui">Lick ideas</b> (five licks worked out for the current chord, each with a button to show it on the instrument) and <b class="ui">Games</b>. <b class="ui">Hide</b> folds the panel away.</p>
+</section>
+
+<!-- ============ REPERTOIRE ============ -->
+<section class="part" id="saved">
+  <h2>Saved</h2>
+  <p class="lead">Everything you have saved, in four columns. Tap a name to open it. Each column also saves what you are on now.</p>
+  <div class="tw"><table>
+    <tr><th>Column</th><th>What a saved item keeps</th></tr>
+    <tr><td>Scales</td><td>The root, instrument, tuning, position, fingering, exactly which notes are on, and the pattern, speed and swing</td></tr>
+    <tr><td>Arpeggios</td><td>The same for arpeggio shapes. Also lists the arpeggios you built (with <b class="ui">Edit</b>) and the ones you wrote, and has <b class="ui">+ Build an arpeggio</b></td></tr>
+    <tr><td>Progressions</td><td>The chords, key, mode and tempo. Opening one loads it and goes to Rehearsal</td></tr>
+    <tr><td>Drum patterns</td><td>The groove on the Drums page. Opening one loads it and goes to Drums</td></tr>
+  </table></div>
+  <ul>
+    <li>To save, type a name in the column's box and press its Save button. With no name, Studio offers one.</li>
+    <li>Saving under a name that is already there replaces that item. This is also how you update one. There is no rename.</li>
+    <li><b class="ui">Delete</b> removes an item straight away.</li>
+  </ul>
+  <p>Songs are kept in the Notebook and the Song map. Sounds you saved are on each instrument's page, and jam set-ups on the Jam page.</p>
+</section>
+
+<section id="notebook">
+  <h2>Notebook</h2>
+  <p>The Songwriter's Notebook: a place to write a lyric, with rhymes, syllable counts and stress marks worked out as you type. It holds up to 24 songs. The first time you open it, it loads its pronouncing dictionary (about 0.9 MB) from Studio's own site.</p>
+  <h3>The header</h3>
+  <ul>
+    <li><b class="ui">View</b>: <b class="ui">Page</b>, <b class="ui">Board</b> or <b class="ui">Path</b>. All three show the same song.</li>
+    <li><b class="ui">Song</b> and <b class="ui">Title</b>; <b class="ui">Title ideas</b> opens the title bank; <b class="ui">Status</b> is Idea, Drafting or Finished.</li>
+    <li><b class="ui">Export</b>: <b class="ui">Copy the lyric</b>, <b class="ui">Copy as a chord sheet</b>, <b class="ui">Download the lyric (.txt)</b>, <b class="ui">Download the chord sheet (.txt)</b>, <b class="ui">Print</b>. A chord sheet has the chords on a line above the words.</li>
+    <li><b class="ui">Song map</b> opens the same song's map. <b class="ui">New song</b> and <b class="ui">Delete</b> do what they say; Delete asks first.</li>
+  </ul>
+  <h3>Sections and lines</h3>
+  <ul>
+    <li>A song is made of sections: Verse, Pre-chorus, Chorus, Bridge, Intro, Outro, or a section you name.</li>
+    <li>The <b class="ui">Section</b> menu sets a rhyme target (such as ABAB) and a syllable target (such as 8-6-8-6), adds a section below, changes its kind, moves it up or down, and removes it. <b class="ui">Repeat below</b> adds the same words again, which follow every change. <b class="ui">Duplicate below</b> adds a copy with its own words.</li>
+    <li>While typing: <kbd>Enter</kbd> starts a new line, <kbd>Backspace</kbd> at the start joins the line above, and <kbd>↑</kbd> and <kbd>↓</kbd> move between lines. Pasting several lines makes several lines, and a pasted [heading] starts a new section.</li>
+    <li>The margin shows each line's syllable count and rhyme letter. An amber mark means the line misses its target or does not match the same line of the first verse.</li>
+  </ul>
+  <p>Under the line you are on:</p>
+  <ul>
+    <li><b class="ui">Words for …</b> looks up the word the caret is in.</li>
+    <li><b class="ui">Chord</b> places a chord over that word. Choose where the chords come from with <b class="ui">Chords from</b>: the session or a saved progression.</li>
+    <li><b class="ui">Versions</b> keeps other wordings of the line, up to twelve. Nothing is lost until you remove it.</li>
+    <li><b class="ui">Note</b> and <b class="ui">Remove line</b>.</li>
+  </ul>
+  <p>The <b class="ui">Show</b> bar switches on <b class="ui">Counts</b>, <b class="ui">Stress</b>, <b class="ui">Chords</b> and the <b class="ui">Rhyme map</b>, which colours words that share a sound. <b class="ui">Structure</b> lays the song out from a template: Verse – chorus, Verse – chorus – bridge, AABA, 12-bar blues (AAB) or Blank. Nothing you wrote is removed.</p>
+
+  <h3>Page view</h3>
+  <p>The lyric with a side panel of four tabs.</p>
+  <ul>
+    <li><b class="ui">Words</b>: for any word, its <b class="ui">Rhymes</b>, <b class="ui">Near</b> rhymes and <b class="ui">Sensory</b> words (sight, sound, touch, taste, smell, movement). Tap a word to put it in place of the one in your line, or to keep it with the song.</li>
+    <li><b class="ui">Notes</b>: notes on the song, the section and the line.</li>
+    <li><b class="ui">Brainstorm</b>: a list of words, images, phrases and questions. Any entry can become a line, a scrap or a title idea.</li>
+    <li><b class="ui">Scraps</b>: images, lines, things overheard and ideas, kept with this song or in <b>The bin</b>, which all songs share.</li>
+  </ul>
+
+  <h3>Board view</h3>
+  <p>The plan of the song as a row of section cards. Each shows the section's job and how many lines are written. The open card has the rhyme and syllable targets and fields for Job, Who, To whom, When and Where. It can compare the section against its target or beside the first section of the same kind, line by line. The side panel adds <b class="ui">Rhyme families</b> (a key word and its rhymes, gathered before you need them) and <b class="ui">Tools</b>.</p>
+  <h4>Tools</h4>
+  <ul>
+    <li><b class="ui">Rhyme bank</b>. Type a word to see how it is said, its syllables and stress, then its perfect rhymes, two-syllable rhymes, near rhymes (the same stressed vowel) and consonance (the same closing consonants), grouped by length. Tap a word to keep it for the song.</li>
+    <li><b class="ui">Meter check</b>. The whole lyric with a mark over every syllable: / strong, · weak. Each line gets its syllable count, rhyme letter and meter (iambic, trochaic, anapestic or dactylic), and each section its rhyme scheme. Words that are not in the dictionary are underlined and their count is an estimate. The marks show how the line is spoken, which is not always how it must be sung.</li>
+    <li><b class="ui">Title bank</b>. Titles you are keeping, each with a star and a note, shared by all songs. <b class="ui">Prompts</b> suggests titles in a shape you choose: a thing that does something, a place and a time, a command, a question, a contradiction. It also offers phrases from the song's lyric and rhymes.</li>
+  </ul>
+
+  <h3>Path view</h3>
+  <p>Five steps from nothing to a finished lyric. Move between them with <b class="ui">Back</b> and <b class="ui">Next</b>.</p>
+  <ol>
+    <li><b class="ui">Spark</b>: find something to write about. A prompt (a place, an object, a line or a rule), a timed object-writing pad of 5 or 10 minutes, and the title bank. The pad itself is not saved; tap phrases in it and <b class="ui">Harvest</b> them into Brainstorm.</li>
+    <li><b class="ui">Gather</b>: collect rhyme families, sensory words, scraps and brainstorm entries.</li>
+    <li><b class="ui">Shape</b>: plan the sections, give each a job, and decide where the hook goes: first line, last line or both.</li>
+    <li><b class="ui">Draft</b>: write the lines. This is the same sheet as the Page view.</li>
+    <li><b class="ui">Polish</b>: seven checks. Match the verses, Words against the beat, Repeated words, Stock phrases, Point of view and tense, Hook check, Filler words. None of them is an error; each one points and you decide. <b class="ui">Show</b> takes you to the spot and <b class="ui">On purpose</b> sets a finding aside.</li>
+  </ol>
+</section>
+
+<section id="song-map">
+  <h2>Song map</h2>
+  <p>The arrangement of a whole song: its sections in order, how long each is, what the band does in each, and the chords. The band plays it from start to finish. It is the same song as in the Notebook, so adding or removing a section in one changes the other.</p>
+  <h3>The song</h3>
+  <ul>
+    <li><b class="ui">Song</b>, <b class="ui">Title</b>, <b class="ui">New song</b>, <b class="ui">Duplicate song</b>. <b class="ui">Lyrics</b> opens the Notebook.</li>
+    <li><b class="ui">Key</b>: the session's, or a key and mode of its own. <b class="ui">Tempo</b>: empty means the session's; 30 to 300 bpm. Songs are in 4/4.</li>
+    <li><b class="ui">Count-in</b>: none, one bar or two bars.</li>
+    <li><b class="ui">Ending</b>: Stop on the home chord, Hold the home chord, Slow down into the home chord, or a tag (the last 2 or 4 bars three times).</li>
+    <li><b class="ui">Lay out as</b> sets the song out in a common form: Verse – chorus, Verse – chorus – bridge, AABA, 12-bar, 32-bar AABA or Blank. Sections with words are kept.</li>
+    <li><b class="ui">Add after …</b> adds a Verse, Pre-chorus, Chorus, Bridge, Intro, Outro, Solo, or a section you name.</li>
+  </ul>
+  <h3>Three views</h3>
+  <div class="tw"><table>
+    <tr><th>View</th><th>What it is for</th></tr>
+    <tr><td><b class="ui">Timeline</b></td><td>The song left to right. Section blocks are as wide as their bars. Under them is a row to draw the intensity (1 to 5) and a row for each of Drums, Bass, Keys, Guitar, Lead and You: tap a cell to step through Out, Light, In and Full. <b class="ui">Loop</b> repeats from one section to another. A playhead moves as the song plays.</td></tr>
+    <tr><td><b class="ui">Chart</b></td><td>A rehearsal chart: for each section a letter, its bars and repeats, the lyric cue, the chords four bars to a line, and who plays. <b class="ui">Copy as text</b> and <b class="ui">Print</b> take it out of Studio. <b class="ui">Performance view</b> shows a large <b>Now</b> card (where you are, the chords, your part) and a <b>Next</b> card saying what changes.</td></tr>
+    <tr><td><b class="ui">List</b></td><td>The sections as scenes to steer by hand. While the song plays, <b class="ui">Go next</b> jumps to a scene on the next bar line or at the end of the scene, and <b class="ui">Stay on this scene</b> holds it. <b>Practise</b> slows the song to 85%, 70% or 50%, repeats a scene up to 8 times, and mutes the band's guitar, bass or keys so you can play that part.</td></tr>
+  </table></div>
+  <h3>The section panel</h3>
+  <ul>
+    <li><b>Kind</b> and name; move, <b class="ui">Duplicate</b>, <b class="ui">Remove</b>.</li>
+    <li><b class="ui">Bars</b>: 1 to 32. <b class="ui">Play it</b>: once to four times.</li>
+    <li><b>Progression.</b> Sections of the same kind share one progression, so changing a verse's chords changes every verse. <b class="ui">Its own chords</b> or <b class="ui">Unlink</b> gives a section a copy of its own. Start from the session's progression or a saved one, then add, remove and change chords (up to 16) and set the beats of each. Until you edit a section's chords, it plays the session's progression.</li>
+    <li><b class="ui">Intensity</b> 1 to 5, and <b class="ui">Feel</b>: the session's groove or any drum pattern.</li>
+    <li><b>The band in this section:</b> each player Out, Light, In or Full. “You” is written on the chart and is not played.</li>
+    <li><b>Notes</b> for everyone or for one player, and the <b>lyric cue</b>, which is the first line from the Notebook.</li>
+    <li><b class="ui">Play from here</b>. <b class="ui">Send to Rehearsal</b> and <b class="ui">Open in Jam</b> load this section's chords, key and tempo into the session; Undo there brings the old one back.</li>
+  </ul>
+  <h3>Playing a song</h3>
+  <p><b class="ui">Play</b> on the map, the strip's Play while you are on the Song map, or <kbd>Space</kbd> starts the song: the count-in, each section in order with its repeats, then the ending. The song keeps playing if you go to another page, and the session strip shows where it is. Changes made while it plays take effect from the next bar line.</p>
+</section>
+
+<!-- ============ BAND ============ -->
+<section class="part" id="instruments">
+  <h2>Guitar, Bass and Keys</h2>
+  <p class="lead">Choosing an instrument under Band makes it the instrument on show on every page, and opens its own page with its set-up, its part in the band and its sound.</p>
+  <h3>Set-up</h3>
+  <div class="tw"><table>
+    <tr><th>Guitar tuning</th><th>Strings, low to high</th></tr>
+    <tr><td>Standard</td><td>E A D G B E</td></tr>
+    <tr><td>Drop D</td><td>D A D G B E</td></tr>
+    <tr><td>Open E</td><td>E B E G♯ B E</td></tr>
+    <tr><td>Open G</td><td>D G D G B D</td></tr>
+    <tr><td>DADGAD</td><td>D A D G A D</td></tr>
+    <tr><td>Open D</td><td>D A D F♯ A D</td></tr>
+    <tr><td>Half step down</td><td>E♭ A♭ D♭ G♭ B♭ E♭</td></tr>
+    <tr><td>Drop C</td><td>C G C F A D</td></tr>
+  </table></div>
+  <div class="tw"><table>
+    <tr><th>Bass tuning</th><th>Strings, low to high</th></tr>
+    <tr><td>Standard 4-string</td><td>E A D G</td></tr>
+    <tr><td>Drop D</td><td>D A D G</td></tr>
+    <tr><td>5-string (low B)</td><td>B E A D G</td></tr>
+    <tr><td>6-string</td><td>B E A D G C</td></tr>
+    <tr><td>Half step down</td><td>E♭ A♭ D♭ G♭</td></tr>
+  </table></div>
+  <ul>
+    <li><b class="ui">Frets</b>: 12, 15, 17, 22 or 24. <b class="ui">Left-handed</b> flips the neck. Both are shared by guitar and bass.</li>
+    <li>Chord voicings, scale positions and exercises are all worked out for the tuning you choose.</li>
+    <li>The keyboard has no set-up. It is drawn from C2 to B5.</li>
+  </ul>
+
+  <h3>Backing: what it plays in the band</h3>
+  <p><b>Guitar and Keys</b> each choose with <b class="ui">Plays</b>: <b class="ui">Chords</b>, <b class="ui">Arpeggios</b>, <b class="ui">Scales</b> or <b class="ui">Sit out</b>.</p>
+  <ul>
+    <li><b>Chords</b> take a <b class="ui">Rhythm</b>: Pad (held chord), Half notes, Quarter-note strums, Straight 8ths, Pop strum, Offbeat skank, Charleston, Push (3+3+2), Funk 16th stabs, Bossa comp, Fingerpicked, or Custom.</li>
+    <li><b>Custom</b> opens a grid with a box for every sixteenth note of every chord. Click a box to step through rest, hit and accent. On guitar an arrow under each hit sets the strum direction; click it to flip. <b class="ui">Start from</b> copies a named rhythm onto the grid.</li>
+    <li><b>Arpeggios and Scales</b> are lead runs. Choose a <b class="ui">Pattern</b> (the same list as on the Scales page, plus Custom, where you type the order as numbers such as 1 3 5 8 5 3) and a <b class="ui">Note length</b>: quarter notes, 8th notes, triplets or 16th notes. Scales also choose between each chord's own scale and the key's scale.</li>
+  </ul>
+  <p><b>Bass</b> chooses a <b class="ui">Bass line</b>: Off, Roots (whole notes), Root quarters, Root &amp; fifth (two-feel), Walking (jazz), Driving 8ths (rock), Octaves (disco), Arpeggiated (1-3-5-8), Bossa nova, Funk syncopation, Reggae (one drop), Half notes, Pedal (8ths on the key note), Push (3+3+2), Boogie, Gallop (metal), Tumbao (salsa). Every line follows the chord roots.</p>
+  <p>Two more lines copy another player's rhythm, on the chord's root. <b>With the chords</b> plays wherever the guitar strums (the keys, when the guitar is not on chords), including a rhythm you drew on the Custom grid. <b>With the kick</b> plays wherever the groove has a bass drum, and follows the drum grid as you edit it; a chord with no bass drum in it still gets its root on its first beat.</p>
+
+  <h3 id="sound">Sound</h3>
+  <div class="tw"><table>
+    <tr><th>Player</th><th>Sounds</th></tr>
+    <tr><td>Guitar</td><td>Clean electric, Acoustic steel, Nylon classical, Jazz archtop, Overdrive, Palm-muted</td></tr>
+    <tr><td>Bass</td><td>Fingered, Picked, Slap, Upright, Synth bass</td></tr>
+    <tr><td>Keys</td><td>Electric piano, Grand piano, Organ, Warm pad, Synth lead</td></tr>
+    <tr><td>Drums</td><td>Acoustic kit, Tight &amp; funky, Brushes, Electronic 808</td></tr>
+  </table></div>
+  <p>Shape a sound with seven sliders: <b class="ui">Tone</b>, <b class="ui">Sustain</b>, <b class="ui">Attack</b>, <b class="ui">Drive</b>, <b class="ui">Chorus</b>, <b class="ui">Reverb</b> and <b class="ui">Delay</b> (which repeats in time with the tempo). <b class="ui">Hear it</b> plays it and <b class="ui">Reset to preset</b> puts it back. To keep one, type a name and press <b class="ui">Save as mine</b>; it joins the <b>Yours</b> row. The sound you choose is used everywhere in Studio.</p>
+</section>
+
+<section id="drums">
+  <h2>Drums</h2>
+  <p>A step sequencer drum machine. Each row is a drum and each box a step of one bar.</p>
+  <ul>
+    <li>Click a step to go through off, hit and accent. An accent is louder. Click a row's name to hear that drum.</li>
+    <li><b class="ui">Play groove</b>, or <kbd>Space</kbd>. <b class="ui">Tempo</b> is 50 to 180 bpm and <b class="ui">Swing</b> 0 to 60%. This tempo is for trying grooves on this page. With the band, the groove follows the session's tempo.</li>
+    <li><b class="ui">Groove</b> loads a ready-made groove. <b class="ui">Show</b> chooses the kit, the percussion, or both. <b class="ui">Grid</b> is 16 steps in 4/4 or 12 steps in 12/8. <b class="ui">Kit sound</b> chooses the kit. <b class="ui">Clear all</b> empties the grid.</li>
+  </ul>
+  <div class="tw"><table>
+    <tr><th>Rows</th><th>Voices</th></tr>
+    <tr><td>Drum kit</td><td>Kick, Snare, Closed hat, Open hat, Ride, High tom, Floor tom, Clap, Rim click</td></tr>
+    <tr><td>Percussion</td><td>Conga high, Conga low, Bongo, Shaker, Cowbell, Clave, Tambourine</td></tr>
+  </table></div>
+  <div class="tw"><table>
+    <tr><th>Grooves</th><th></th></tr>
+    <tr><td>Drum kit</td><td>Rock, Four on the floor, Funk 16ths, Boom bap, Half-time shuffle, Blues shuffle, Reggae one drop, Train beat, Jazz swing, Soft ballad, Motown soul, Half-time rock, Floor-tom rock, Disco, Trap half-time, Drum &amp; bass two-step, Country two-step, Second line, Ska, Slow blues 12/8, Jazz ballad, Afrobeat</td></tr>
+    <tr><td>Latin</td><td>Bossa nova, Son clave 3-2 + tumbao, Rumba clave 3-2, Samba, Reggaeton, Cha-cha, Baião</td></tr>
+    <tr><td>Percussion</td><td>6/8 Afro-Cuban bell, Tambourine &amp; shaker pop, Bo Diddley beat</td></tr>
+  </table></div>
+  <p>The groove on this page is the one the band's drummer plays. To keep a pattern you made, open <b class="ui">Repertoire</b>, <b class="ui">Saved</b>, and in Drum patterns type a name and press <b class="ui">Save current</b>.</p>
+</section>
+
+<section id="mix">
+  <h2>Mix</h2>
+  <p>Five strips: <b class="ui">Guitar</b>, <b class="ui">Keys</b>, <b class="ui">Bass</b>, <b class="ui">Drums</b> and <b class="ui">Master</b>.</p>
+  <ul>
+    <li>Each has a fader from 0 to 100, a level meter, and a line saying what that player is playing.</li>
+    <li><b class="ui">M</b> mutes a player, so you can play that part yourself. <b class="ui">S</b> solos it.</li>
+    <li>Master sets the overall volume. <b class="ui">Reset</b> on the Master strip puts every fader back.</li>
+    <li>A player's name opens that player's page.</li>
+    <li><b class="ui">Tempo</b>, under the strips, is the session tempo.</li>
+  </ul>
+</section>
+
+<section id="jam">
+  <h2>Jam</h2>
+  <p>Take a chair in the band. Jam plays the session's chords, and the instrument shows the notes for your role.</p>
+  <h3>The main row</h3>
+  <ul>
+    <li><b class="ui">Jam on</b>: the session's chords as they are, a jam form, or any library progression. Choosing a form or a library progression replaces the session's chords and sets a tempo, groove and bass line to suit. <b class="ui">Undo</b> puts back what was there.</li>
+    <li><b class="ui">Your role</b>: <b class="ui">Lead</b>, <b class="ui">Rhythm guitar</b>, <b class="ui">Bass</b> or <b class="ui">Keys</b>. The band member in that chair sits out.</li>
+    <li><b class="ui">Tempo</b>, <b class="ui">Play</b> / <b class="ui">Stop</b> (<kbd>Space</kbd>).</li>
+    <li><b class="ui">Last time</b>, while playing, tells the band to play to the end of the form and then end.</li>
+  </ul>
+  <div class="tw"><table>
+    <tr><th>Jam form</th><th>Usual key</th><th>Tempo</th><th>Groove</th></tr>
+    <tr><td>One-chord funk</td><td>E</td><td>100</td><td>Funk 16ths</td></tr>
+    <tr><td>Two-chord Dorian</td><td>A</td><td>116</td><td>Cha-cha</td></tr>
+    <tr><td>Mixolydian rock</td><td>D</td><td>112</td><td>Rock</td></tr>
+    <tr><td>12-bar blues</td><td>A</td><td>92</td><td>Blues shuffle</td></tr>
+    <tr><td>Descending minor</td><td>A</td><td>104</td><td>Rock</td></tr>
+    <tr><td>Modal, 32 bars</td><td>D</td><td>132</td><td>Jazz swing</td></tr>
+  </table></div>
+  <h3>The five groups</h3>
+  <div class="tw"><table>
+    <tr><th>Group</th><th>What it sets</th></tr>
+    <tr><td><b class="ui">Parts</b></td><td>The <b class="ui">Bass line</b>, <b class="ui">Chords</b> and <b class="ui">Arpeggios</b> for the tune. The jam forms have parts written for them in simple, standard and busy versions; “generated” parts are worked out from the chords. <b class="ui">The instrument shows</b> chooses between your part, arpeggios, scale notes and guide notes.</td></tr>
+    <tr><td><b class="ui">The band</b></td><td>The <b class="ui">Key</b> (with − and + for a semitone down or up), whether a form loads in its usual key or the session's, the <b class="ui">Groove</b>, and each member (Drums, Bass, Keys, Guitar, Lead line) as <b class="ui">Auto</b>, <b class="ui">In</b> or <b class="ui">Out</b>. In and Out hold for this page only.</td></tr>
+    <tr><td><b class="ui">Trading and solos</b></td><td>What the band does: <b>Plays throughout</b>; <b>Trades with you</b> (1, 2, 4 or 8 bars a side or a whole chorus, who starts, who answers, and what plays under your bars); <b>Stop time</b> (a hit on beat 1); <b>Solos in turn, a chorus each</b> (set the order, up to 8); or <b>A long jam: build, drop, out</b>.</td></tr>
+    <tr><td><b class="ui">Shape and ending</b></td><td>The count-in (none, 1 bar or 2 bars), the <b class="ui">Length</b> (until you stop it, or 1 to 16 choruses), and the <b class="ui">Ending</b> (the same five as on the Song map). The long jam has eight sections: Intro, Groove, Solo starts, Build, Peak, Drop, Rebuild, Out. Each can be left out and given its own length and loudness.</td></tr>
+    <tr><td><b class="ui">Saved jams</b></td><td>Name a set-up and press <b class="ui">Save this set-up</b>. A saved jam keeps the tune and every choice on this page.</td></tr>
+  </table></div>
+  <h3>While you jam</h3>
+  <ul>
+    <li>A status line says what is happening: counting in, whose bars these are, which section of the long jam, the last chord.</li>
+    <li>A lane shows whose bars are coming, with the current one lit.</li>
+    <li>A box gives three things to do for your role on this form.</li>
+    <li>With a written part on show, it is laid out under the instrument: the bass line as staff and tab, the chords with their rhythm, or the arpeggio notes.</li>
+    <li>The <b>Jamming</b> sheet covers each player's job and the customs of a jam: calling the tune, starting and ending together, hand signals, and what to do when you are lost.</li>
+  </ul>
+</section>
+
+<!-- ============ LOOK UP ============ -->
+<section class="part" id="shortcuts">
+  <h2>Keyboard shortcuts</h2>
+  <p>Shortcuts are ignored while you are typing in a box or have a dropdown open.</p>
+  <div class="tw"><table>
+    <tr><th>Key</th><th>Where</th><th>What it does</th></tr>
+    <tr><td><kbd>Space</kbd></td><td>Scales, Arpeggios</td><td>Plays or stops the run</td></tr>
+    <tr><td><kbd>Space</kbd></td><td>Rehearsal, Improvise, Jam</td><td>Plays or stops the band</td></tr>
+    <tr><td><kbd>Space</kbd></td><td>Drums</td><td>Plays or stops the groove</td></tr>
+    <tr><td><kbd>Space</kbd></td><td>Exercises, Notation (Rhythm)</td><td>Plays or stops the exercise or example</td></tr>
+    <tr><td><kbd>Space</kbd></td><td>Song map</td><td>Plays or stops the song</td></tr>
+    <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Chords (guitar, bass)</td><td>Previous or next voicing, and plays it</td></tr>
+    <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Scales, Arpeggios (guitar, bass)</td><td>Previous or next position</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> or <kbd>⌘</kbd>+<kbd>Z</kbd></td><td>Rehearsal, Workshop, Jam</td><td>Undo</td></tr>
+    <tr><td><kbd>?</kbd></td><td>Anywhere</td><td>Opens Help at the section about the page you are on; again closes it</td></tr>
+    <tr><td><kbd>Esc</kbd></td><td>Anywhere</td><td>Closes a pop-up, menu or overlay page</td></tr>
+    <tr><td><kbd>Enter</kbd></td><td>A name box</td><td>Saves</td></tr>
+    <tr><td><kbd>Enter</kbd> or <kbd>Space</kbd></td><td>A focused circle slice or staff note</td><td>Presses it</td></tr>
+    <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>The panel grip</td><td>Resizes the panel</td></tr>
+    <tr><td><kbd>Enter</kbd>, <kbd>Backspace</kbd>, <kbd>↑</kbd> <kbd>↓</kbd></td><td>Notebook lines</td><td>New line, join with the line above, move between lines</td></tr>
+  </table></div>
+</section>
+
+<section id="data">
+  <h2>Your data</h2>
+  <ul>
+    <li><b>Everything stays in your browser.</b> Studio has no server and no account. It asks no other site for anything; even its fonts and the Notebook's dictionary come from its own site.</li>
+    <li><b>Saving is automatic.</b> Your settings, the session, your songs and everything on the Saved page are stored as you go.</li>
+    <li><b>It belongs to one browser on one device.</b> Another browser, another device or a private window starts fresh. Clearing the browser's site data for Studio erases your work.</li>
+    <li><b>There is no backup or import.</b> To take work out of Studio, use the Notebook's <b class="ui">Export</b> (lyric or chord sheet, copied, downloaded or printed), the Song map chart's <b class="ui">Copy as text</b> and <b class="ui">Print</b>, and <b class="ui">Export MIDI</b> for the progression.</li>
+  </ul>
+  <p>For the curious: Studio stores its data under names that begin <code>studio.</code> in the browser's local storage.</p>
+  <div class="tw"><table>
+    <tr><th>Name</th><th>Holds</th></tr>
+    <tr><td><code>studio.prefs</code></td><td>Settings and choices, the session's progression, the mix, the title bank</td></tr>
+    <tr><td><code>studio.songs</code></td><td>Notebook and Song map songs, and the scraps bin</td></tr>
+    <tr><td><code>studio.shapes</code></td><td>Saved scale and arpeggio shapes</td></tr>
+    <tr><td><code>studio.arps</code>, <code>studio.sheets</code></td><td>Arpeggios you built, and arpeggios you wrote</td></tr>
+    <tr><td><code>studio.progs</code></td><td>Saved progressions</td></tr>
+    <tr><td><code>studio.grooves</code></td><td>Saved drum patterns</td></tr>
+    <tr><td><code>studio.sounds</code></td><td>Saved sounds</td></tr>
+    <tr><td><code>studio.jams</code></td><td>Saved jam set-ups</td></tr>
+  </table></div>
+  <p>The Notebook's rhymes, syllables and stress come from the CMU Pronouncing Dictionary, which is served with Studio. Its licence is linked from the foot of the Notebook.</p>
+</section>
+
+<section id="limits">
+  <h2>Limits</h2>
+  <div class="tw"><table>
+    <tr><th>Thing</th><th>Limit</th></tr>
+    <tr><td>Session tempo</td><td>50–200 bpm</td></tr>
+    <tr><td>Exercise tempo</td><td>30–240 bpm</td></tr>
+    <tr><td>Drums page tempo and swing</td><td>50–180 bpm, 0–60%</td></tr>
+    <tr><td>Song tempo</td><td>30–300 bpm</td></tr>
+    <tr><td>Beats for one chord</td><td>1, 2, 3, 4, 6 or 8</td></tr>
+    <tr><td>Undo</td><td>60 steps, until the page is reloaded</td></tr>
+    <tr><td>Voicings listed for a chord</td><td>96</td></tr>
+    <tr><td>Arpeggios you wrote</td><td>60, of up to 64 notes each</td></tr>
+    <tr><td>Saved jams</td><td>60</td></tr>
+    <tr><td>Songs</td><td>24, of up to 24 sections each</td></tr>
+    <tr><td>Lines</td><td>60 in a section, 400 in a song, 240 characters each</td></tr>
+    <tr><td>Versions of a line</td><td>12</td></tr>
+    <tr><td>Titles in the title bank</td><td>300</td></tr>
+    <tr><td>A song section</td><td>1–32 bars, played up to 4 times, up to 16 chords</td></tr>
+  </table></div>
+</section>
+
+<section id="trouble">
+  <h2>If something goes wrong</h2>
+  <div class="tw"><table>
+    <tr><th>What you see</th><th>What to do</th></tr>
+    <tr><td>No sound</td><td>Sound starts with your first tap on something that plays. Check the Master fader and the mutes on the Mix, and the device's own volume. If Studio says “Audio is not available in this browser”, try a current browser.</td></tr>
+    <tr><td>One player is silent</td><td>On the Mix, check its M and whether another player's S is on. On its Band page, check it is not set to Sit out (or the bass line to Off). On Jam, the player whose role you took sits out, and a member may be set to Out.</td></tr>
+    <tr><td>“This browser is not saving your changes”</td><td>You are in a private window or the browser's storage is full. Changes will be lost when you close the page. Use an ordinary window, or free some space.</td></tr>
+    <tr><td>“Your saved settings could not be opened, so Studio started fresh”</td><td>The saved settings were damaged. Studio set a copy aside and started from its defaults. Your saved lists and songs are kept.</td></tr>
+    <tr><td>“No voicing with these choices”</td><td>Try another neck region or string set, or turn on Inversions.</td></tr>
+    <tr><td>CAGED is missing from Fingering</td><td>CAGED needs standard tuning. Set it on the Guitar page under Band.</td></tr>
+    <tr><td>“This arpeggio cannot be shown here”</td><td>It was written for another instrument or tuning. Use the button offered to set the instrument up for it.</td></tr>
+    <tr><td>“The dictionary did not load”</td><td>Check the connection and press Try again.</td></tr>
+    <tr><td>Speed up does not speed up</td><td>The ceiling is not above the tempo. Raise Up to.</td></tr>
+    <tr><td>The strip's chords cannot be tapped</td><td>A song from the Song map is playing. Press Stop the song.</td></tr>
+  </table></div>
+</section>
+
+<footer class="end">Studio user guide. Written from the Studio source in December 2026.</footer>
+
+</div>
+</main>
+</div>
+</body>
+</html>

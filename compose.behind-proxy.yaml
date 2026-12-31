@@ -1,0 +1,19 @@
+# Studio behind a reverse proxy or tunnel that already provides HTTPS for studio.toddbenson.net.
+# Serves plain HTTP on this machine only (127.0.0.1:8080); point the proxy or tunnel at that.
+#   docker compose -f compose.behind-proxy.yaml up -d --build
+services:
+  studio:
+    build: .
+    image: studio-site
+    restart: unless-stopped
+    environment:
+      SITE_ADDRESS: ":80"
+    ports:
+      - "127.0.0.1:${STUDIO_PORT:-8080}:80"
+    tmpfs:
+      - /data
+      - /config
+    read_only: true
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: ["no-new-privileges:true"]

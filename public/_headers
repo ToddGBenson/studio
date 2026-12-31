@@ -1,0 +1,22 @@
+# Response headers for hosts that read this file (Netlify, Cloudflare Pages). Other hosts: set the same headers in their own config.
+# The app is static files only: no server, no accounts, nothing sent anywhere. What a visitor saves stays in their browser.
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+# The built files keep the same names from one release to the next, so browsers must check for a new copy each time.
+/assets/*
+  Cache-Control: no-cache
+
+/index.html
+  Cache-Control: no-cache
+
+# Cloudflare Pages also serves every project at <project>.pages.dev. Keep search engines to the real address.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex

@@ -1,7 +1,7 @@
 # Builds the site, then serves the built files with Caddy. Nothing from the build tools ends up in the final image.
 # Both base images are pinned by digest, so a rebuild cannot pick up a changed image by surprise.
 # To update: docker buildx imagetools inspect <name:tag>, then replace the digest (pinned 2026-12-24).
-FROM node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f AS build
+FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --ignore-scripts

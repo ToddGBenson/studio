@@ -59,6 +59,7 @@ import type {
   RigPageProps
 } from './ui/types';
 import * as R from './rhythm';
+import * as JB from './jambook';
 import * as PG from './prog';
 import * as SH from './shapes';
 import * as SHT from './sheet';
@@ -610,7 +611,9 @@ export function mix(S: AppState, C: PanelCtx): MixProps {
     body = {
       kind: 'bass',
       lines: BASSLINES.map(([v, l]) => ({ value: v, label: first(l), on: P.bass === v, title: l })),
-      note: `${bassLine}. Every line follows the chord roots, so it changes with your progression and key.`
+      note: `${bassLine}. Every line follows the chord roots, so it changes with your progression and key.`,
+      job: JB.lineJob(P.bass),
+      cheat: JB.bassCheat()
     };
   } else {
     const gopts: Opt[] = GROOVES.map((g, i): Opt => ['g' + i, g.name]).concat(C.grooves.map((g, i): Opt => ['s' + i, g.name + ' (saved)']));
@@ -845,7 +848,8 @@ export function stepGrid(S: AppState): StepGridProps | { active: false } {
     group: g.steps === 12 ? 3 : 4,
     groups: [S.gkit !== 'perc' ? grp('Drum kit', KIT) : null, S.gkit !== 'kit' ? grp('Percussion', PERC) : null].filter(
       x => !!x
-    ) as StepGridProps['groups']
+    ) as StepGridProps['groups'],
+    cheat: JB.drumCheat()
   };
 }
 /** Everything the Drums page's panel shows. */

@@ -430,6 +430,17 @@ export const JAM_FORMS = [
   ['desc', 'Descending minor'],
   ['modal', 'Modal, 32 bars']
 ];
+/** The sheets of the Jam page's reference panel: Jamming (jam.ts), then the drum and bass playbook (jambook.ts). */
+export const JAM_SHEETS = [
+  ['jam', 'Jamming'],
+  ['drums', 'Drums'],
+  ['bass', 'Bass'],
+  ['both', 'Drums and bass'],
+  ['feel', 'Feel'],
+  ['grow', 'Growing a jam'],
+  ['rules', 'The rules'],
+  ['routine', 'Routine']
+];
 /** The player's place in the band: that member of the band sits out. */
 export const JAM_ROLES = [
   ['lead', 'Lead'],

@@ -357,8 +357,16 @@ export type MixBody =
       runNote: [string, string, string];
       offNote: string;
     }
-  | { kind: 'bass'; lines: ChipItem[]; note: string }
+  | { kind: 'bass'; lines: ChipItem[]; note: string; /** what the line chosen is for */ job: string; cheat: CheatProps }
   | { kind: 'drums'; groove: string; grooves: Opt[]; note: string };
+/** A cheat sheet that folds open: a table of three columns and a list of habits. */
+export interface CheatProps {
+  title: string;
+  head: [string, string, string];
+  rows: [string, string, string][];
+  habits: string[];
+  foot: string;
+}
 export interface MixProps {
   strips: MixStrip[];
   tabs: { bus: string; label: string; sub: string; on: boolean }[];
@@ -535,6 +543,8 @@ export interface StepGridProps {
   active: boolean;
   group: number;
   groups: { title: string; rows: StepRow[] }[];
+  /** the drummer's cheat sheet, under the grid */
+  cheat?: CheatProps;
 }
 export interface DrumsPanelProps {
   active: boolean;
@@ -603,6 +613,8 @@ export interface JamTopProps {
   usual: string;
   tempo: number;
   groove: { value: string; options: Opt[] };
+  /** a feeling to play for: choosing one sets the groove and the bass line */
+  feel: { value: string; options: Opt[] };
   bass: { value: string; options: Opt[] };
   members: { id: string; label: string; items: ChipItem[]; note: string }[];
   /** trading and solos */
@@ -636,6 +648,8 @@ export interface JamTopProps {
   /** the three things to do on the form in play, for the player's role */
   head: string;
   lines: string[];
+  /** the practice routine while its clock runs: the stage, what to do in it, and the time left */
+  routine: { n: number; of: number; name: string; text: string; hint: string; left: string } | null;
   /** the saved set-ups, and the name typed for the next one */
   saved: { i: string; name: string; meta: string }[];
   name: string;

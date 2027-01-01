@@ -2,7 +2,8 @@
      The app moves the playhead (the "now" class) while the groove plays. -->
 <script lang="ts">
   import type { StepGridProps } from './types';
-  let { active, group, groups }: StepGridProps = $props();
+  import Cheat from './Cheat.svelte';
+  let { active, group, groups, cheat }: StepGridProps = $props();
 </script>
 
 {#if active}
@@ -28,4 +29,5 @@
       </div>
     {/each}
   </div>
+  {#if cheat}<Cheat {...cheat} />{/if}
 {/if}

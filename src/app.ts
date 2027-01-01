@@ -20,6 +20,7 @@ import * as PN from './panels';
 import * as CH from './chrome';
 import * as IM from './improv';
 import * as JP from './jamparts';
+import * as JB from './jambook';
 import * as RD from './reading';
 import * as WR from './write';
 import * as NB from './notebook';
@@ -256,7 +257,8 @@ function renderImp(): void {
       jams: M.jams,
       name: M.jamName,
       grooves: M.grooves,
-      note: NOW.jamNote || null
+      note: NOW.jamNote || null,
+      routine: S.view === 'jam' && M.routine ? JB.routineAt(M.routine, Date.now()) : null
     },
     r = IM.ref(S, n, SIDEQ.matches);
   b.dataset.impref = r.open ? 'open' : 'shut';
@@ -267,6 +269,15 @@ function renderImp(): void {
 SIDEQ.addEventListener('change', () => {
   if (impOn) render();
 });
+// the practice routine's clock: once a second while it runs the Jam page shows the time left, and at the end it says so
+setInterval(() => {
+  if (!M.routine) return;
+  if (JB.routineAt(M.routine, Date.now()).done) {
+    M.routine = 0;
+    toast(`The routine is done: ${JB.ROUTINE_MIN} minutes. Listen back for ideas worth keeping.`);
+  }
+  renderImp();
+}, 1000);
 
 /* ---- the Reading page: the staff, or the trainer's question, above the instrument and a line under it (worked out in reading.ts) ---- */
 let readOn = false;

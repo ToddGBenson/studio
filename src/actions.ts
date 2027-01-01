@@ -39,6 +39,7 @@ import {
   JAM_SLENS,
   JAM_COUNTS,
   JAM_ENDINGS,
+  JAM_SHEETS,
   JAM_KEYIN,
   JAM_CHORUSES,
   BASSLINES,
@@ -75,6 +76,7 @@ import * as WR from './write';
 import * as JM from './jam';
 import { helpFor } from './help';
 import * as JP from './jamparts';
+import * as JB from './jambook';
 import * as NB from './notebook';
 import * as SG from './songs';
 import * as SM from './songmap';
@@ -103,6 +105,8 @@ export interface Session {
   /** the saved jam set-ups, and the name typed for the next one */
   jams: SavedJam[];
   jamName: string;
+  /** the practice routine of the Jam page: when its clock started, in milliseconds (0: it is not running) */
+  routine: number;
   /** the arpeggio being built, or null */
   builder: Builder | null;
   /** the written arpeggios (each written note by note on a blank neck or keyboard), and the one on show on the Arpeggios page, or null */
@@ -247,6 +251,7 @@ export const newSession = (
   sheets: lists.sheets || [],
   sheet: null,
   jamName: '',
+  routine: 0,
   builder: null,
   hist: [],
   vpick: false,
@@ -1680,6 +1685,10 @@ export function createActions(M: Session, A: ActAudio, P: Player, H: ActHost): A
     },
     // a sheet of the reference panel (a lick on the instrument goes with the sheet it came from)
     isheet: v => {
+      if (S.view === 'jam') {
+        if (has(JAM_SHEETS, v)) S.jam.sheet = v;
+        return;
+      }
       if (!has(IMP_SHEETS, v)) return;
       S.imp.sheet = v;
       M.lick = -1;
@@ -1897,6 +1906,37 @@ export function createActions(M: Session, A: ActAudio, P: Player, H: ActHost): A
       if (was) P.stopAll();
       ACT.pgroove(v, el);
       if (was) P.playProg();
+    },
+    // a feeling to play for: the groove and the bass line that come nearest; the chords, the key and the tempo stay.
+    // Undo puts back what was there.
+    jamfeel: (v, el) => {
+      const f = JB.feelById(v),
+        g = f ? JB.feelGroove(f) : '';
+      if (!f || !g || !has(BASSLINES, f.line)) return;
+      const was = NOW.playing === 'prog';
+      pushFull(true);
+      if (was) P.stopAll();
+      ACT.pgroove(g, el);
+      S.prog.bass = f.line;
+      S.jam.parts.bass = '';
+      H.toast(
+        `${f.name}: ${f.groove}, ${(BASSLINES.find(b => b[0] === f.line) as string[])[1].toLowerCase()}. Undo puts back what was there.`
+      );
+      if (was) P.playProg();
+    },
+    // the practice routine: "start" and "stop" its clock, "next" for the stage after this one, "go|3" from the fourth stage.
+    // Starting it starts the band.
+    jamroutine: v => {
+      const now = H.clock(),
+        go = /^go\|(\d)$/.exec(v);
+      if (v === 'stop') M.routine = 0;
+      else if (v === 'start') M.routine = now;
+      else if (go && JB.ROUTINE[+go[1]]) M.routine = JB.routineFrom(+go[1], now);
+      else if (v === 'next' && M.routine) {
+        const at = JB.routineAt(M.routine, now);
+        M.routine = at.done || at.stage >= JB.ROUTINE.length - 1 ? 0 : JB.routineFrom(at.stage + 1, now);
+      } else return;
+      if (M.routine && v !== 'next' && NOW.playing !== 'prog' && S.prog.items.length) P.playProg();
     },
     jamkeyin: v => {
       if (has(JAM_KEYIN, v)) S.jam.keyIn = v;

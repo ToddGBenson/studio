@@ -47,6 +47,7 @@ import {
   JAM_MEMBERS,
   JAM_SOLOISTS,
   JAM_ENDINGS,
+  JAM_SHEETS,
   JAM_SLENS,
   JAM_KEYIN,
   JAM_PART_BASS,
@@ -212,6 +213,8 @@ export interface JamState {
   /** the written parts: the bass line ('' the band's own style), the chord voicings ('' the band's own) and the arpeggios
    *  chosen, and what the instrument shows ('notes', 'part' or 'arps') */
   parts: JamParts;
+  /** the sheet of the reference panel on show */
+  sheet: string;
 }
 export interface JamParts {
   bass: string;
@@ -469,7 +472,8 @@ export const DEF: AppState = {
     ending: 'home',
     choruses: 0,
     open: [],
-    parts: { bass: '', chords: '', arps: '', show: 'notes' }
+    parts: { bass: '', chords: '', arps: '', show: 'notes' },
+    sheet: 'jam'
   },
   nb: { tool: 'rhyme', word: '', cur: 0, titles: [], look: 'page', show: ['counts', 'stress'], step: 'spark' },
   sm: { look: 'timeline', speed: 1, when: 'bar', mine: false, lcount: false },
@@ -742,6 +746,7 @@ export function cleanJam(x: unknown): JamState {
   J.answer = one(J.answer, ids(JAM_ANSWERS), D.answer);
   J.under = one(J.under, ids(JAM_UNDER), D.under);
   J.ending = one(J.ending, ids(JAM_ENDINGS), D.ending);
+  J.sheet = one(J.sheet, ids(JAM_SHEETS), D.sheet);
   J.count = Math.floor(num(J.count, 0, 0, 2));
   J.choruses = Math.floor(num(J.choruses, 0, 0, 99));
   const m = isObj(src.members) ? src.members : {};

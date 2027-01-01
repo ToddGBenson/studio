@@ -8,6 +8,7 @@ import { T, type Cell, type Interval, type Midi, type NoteName, type PitchClass,
 import { KEYMODES, MAJORLIKE, IMP_NOTES, IMP_LABS, IMP_DRILLS, IMP_SHEETS, type Groove } from './data';
 import * as JM from './jam';
 import * as JP from './jamparts';
+import * as JB from './jambook';
 import type { AppState, ProgItem, ProgState, SavedJam } from './state';
 import type { Dot, OverlayItem } from './draw/geometry';
 import type { ChipItem, ImpBar, ImpLegendProps, ImpRefProps, ImpSheet, ImpTopProps, Opt, Rich } from './ui/types';
@@ -95,6 +96,8 @@ export interface ImpNow {
   grooves?: Groove[];
   /** the Jam page: the note of the written part on show that is sounding */
   note?: JP.NoteNow | null;
+  /** the Jam page: the practice routine, while its clock runs */
+  routine?: JB.RoutineNow | null;
 }
 
 /* ---------------- Basics ---------------- */
@@ -1165,8 +1168,15 @@ export function sheet(S: AppState, now: ImpNow): ImpSheet {
 /** The reference panel: its sheets, the one on show, and whether it is open (side: there is room for it beside the instrument). */
 export function ref(S: AppState, now: ImpNow, side: boolean): ImpRefProps {
   const I = S.imp;
-  // the Jam page has one sheet: Jamming
-  if (S.view === 'jam') return { active: true, open: refOpen(S, side), sheet: 'jam', sheets: [], body: JM.sheet(S) };
+  // the Jam page has its own sheets: Jamming, then the drum and bass playbook
+  if (S.view === 'jam')
+    return {
+      active: true,
+      open: refOpen(S, side),
+      sheet: S.jam.sheet,
+      sheets: JB.sheetChips(S.jam.sheet),
+      body: JB.sheet(S, S.jam.sheet, now.routine) || JM.sheet(S)
+    };
   return {
     active: true,
     open: refOpen(S, side),

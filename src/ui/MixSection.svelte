@@ -4,6 +4,7 @@
 <script lang="ts">
   import type { MixProps } from './types';
   import Chips from './Chips.svelte';
+  import Cheat from './Cheat.svelte';
   import Select from './Select.svelte';
   import SoundBox from './SoundBox.svelte';
   import RhythmGrid from './RhythmGrid.svelte';
@@ -129,7 +130,10 @@
         <span class="cl">Bass line</span>
         <div class="chips"><Chips action="pbass" items={body.lines} /></div>
       </div>
-      <p class="note">{body.note}</p>
+      <p class="note">
+        {#if body.job}<b>{body.job}</b>{' '}{/if}{body.note}
+      </p>
+      <Cheat {...body.cheat} />
     {:else}
       <div class="ctl">
         <label for="pgroove">Groove</label>

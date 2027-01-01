@@ -94,6 +94,9 @@
             <label class="fld">
               Groove <Select id="jgroove" action="jamgroove" label="Groove" value={p.groove.value} options={p.groove.options} />
             </label>
+            <label class="fld" title="Sets the groove and the bass line that come nearest to a feeling">
+              Feel <Select id="jfeel" action="jamfeel" label="Feel" value={p.feel.value} options={p.feel.options} />
+            </label>
           </div>
           <div class="jmembers">
             {#each p.members as m (m.id)}
@@ -264,6 +267,15 @@
     </div>
   </div>
 
+  {#if p.routine}
+    <div class="jroutine" role="status" aria-label="Practice routine">
+      <span class="tag">Routine · {p.routine.n} of {p.routine.of}</span>
+      <p><b>{p.routine.name}.</b> {p.routine.text} <small>{p.routine.hint}</small></p>
+      <b class="jclock" aria-label="Time left in this stage">{p.routine.left}</b>
+      <button class="chip" data-a="jamroutine" data-v="next">{p.routine.n < p.routine.of ? 'Next stage' : 'Finish'}</button>
+      <button class="chip" data-a="jamroutine" data-v="stop">Stop the routine</button>
+    </div>
+  {/if}
   {#if p.phase || p.text || p.lane.length || p.lines.length}
     <div class={p.lines.length && (p.text || p.lane.length) ? 'jbody two' : 'jbody'}>
       {#if p.phase || p.text || p.lane.length}

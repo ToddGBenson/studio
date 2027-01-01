@@ -581,8 +581,11 @@ describe('matches the original app', () => {
     if (v === 'progressions') {
       const { mine: _m, ...rest } = PN.prog(S2, C, now),
         bare = (x: unknown) => {
-          const c = plain(x) as { timeline: { inst?: string; cards: Record<string, unknown>[] } };
+          const c = plain(x) as { timeline: { inst?: string; cards: Record<string, unknown>[] }; mix: { body: Record<string, unknown> } };
           delete c.timeline.inst;
+          // the bass page gained what its line is for and a cheat sheet (jambook.ts): tested in jambook.test.ts
+          delete c.mix.body.job;
+          delete c.mix.body.cheat;
           c.timeline.cards.forEach(k => {
             delete k.mini;
             delete k.where;
@@ -594,7 +597,8 @@ describe('matches the original app', () => {
       expect(bare(rest)).toEqual(bare(o.L.panelProg()));
     } // the chord cards' diagrams gained string names, a position and frets: tested above
     if (v === 'rhythm') expect(plain(PN.drums(S2, C))).toEqual(plain(o.L.panelRhythm()));
-    expect(plain(PN.stepGrid(S2))).toEqual(plain(o.steps()));
+    // (the Drums page gained a cheat sheet under its grid too)
+    expect(plain({ ...PN.stepGrid(S2), cheat: undefined })).toEqual(plain(o.steps()));
     expect(plain(PN.voicePop(S2, C))).toEqual(plain(o.L.voicePop()));
     expect(S2).toEqual(S1);
   };

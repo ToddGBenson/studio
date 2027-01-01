@@ -1217,6 +1217,12 @@ body[data-view='write'] .rsel select { max-width: min(100%, 440px); }
   .jam .fld { flex: 1 1 100%; justify-content: space-between; }
   .jam .fld select { flex: 1; min-width: 0; }
 }
+/* the practice routine while its clock runs: the stage, what to do, the time left */
+.jroutine { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 8px 12px; border: 1px solid rgba(255, 74, 28, 0.45); border-radius: 10px; background: rgba(255, 74, 28, 0.08); }
+.jroutine p { margin: 0; flex: 1 1 320px; font-size: 14px; line-height: 1.4; color: var(--stmuted); }
+.jroutine p b { color: var(--stink); }
+.jroutine p small { display: block; font-size: 13px; }
+.jroutine .jclock { font-size: 22px; font-variant-numeric: tabular-nums; color: var(--stink); min-width: 3.2em; text-align: right; }
 .jbody { display: flex; flex-direction: column; gap: 8px; }
 .jmain { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .jseg b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -2051,3 +2057,17 @@ body[data-view=songmap]:not([data-page]) .stage { overflow-y: auto; overscroll-b
   .helpdoc { padding: 14px 14px 18px; }
   .helpdoc .helph { font-size: 28px; }
 }
+
+/* ---- a cheat sheet that folds open on the Drums and Bass pages ---- */
+.cheat { margin: 14px 0 0; max-width: 760px; border: 1px solid var(--line); border-radius: 10px; padding: 0 14px; }
+.cheat summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.cheat[open] { padding-bottom: 12px; }
+.cheat .tw { overflow-x: auto; }
+.cheat table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.cheat th, .cheat td { text-align: left; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.4; }
+.cheat thead th { color: var(--muted); font-size: 12px; font-weight: 700; }
+.cheat tbody th { font-weight: 600; white-space: nowrap; }
+.cheat ol { margin: 12px 0 0; padding-left: 22px; font-size: 14px; line-height: 1.5; columns: 2 260px; column-gap: 28px; }
+.cheat li { break-inside: avoid; }
+#seq .cheat { --line: rgba(255, 255, 255, 0.16); --muted: #c3b4a5; color: var(--stink); }
+.cheat a { color: inherit; }

@@ -27,6 +27,7 @@ import type { ChipItem, ImpSheet, JamTopProps, Opt, OptGroup } from './ui/types'
 import * as PG from './prog';
 import * as IM from './improv';
 import * as JP from './jamparts';
+import * as JB from './jambook';
 
 /* ---------------- The forms ---------------- */
 export type Role = 'lead' | 'rhythm' | 'bass' | 'keys';
@@ -49,6 +50,8 @@ export interface JamForm {
   what: string;
   /** three things to do, for each player */
   roles: Record<Role, [string, string, string]>;
+  /** and three for the drummer, whose chair the player cannot take: for whoever programs the groove */
+  drums: [string, string, string];
 }
 export const FORMS: JamForm[] = [
   {
@@ -64,6 +67,11 @@ export const FORMS: JamForm[] = [
     items: [[0, '9', 16]],
     line: '{1|9}, for as long as it feels good',
     what: 'One chord means the interest has to come from rhythm and from who is playing. Nobody changes anything for eight bars.',
+    drums: [
+      'Kick on beat 1 with the bass’s root, every bar. That one note together is the groove.',
+      'Ghost notes on the snare between the backbeats: keep 2 and 4 loud and everything else quiet.',
+      'Change one thing at a time: open the hi-hat on one offbeat, and keep it for eight bars.'
+    ],
     roles: {
       rhythm: [
         'Sixteenth-note strum with the left hand muting; let two or three stabs a bar ring.',
@@ -105,6 +113,11 @@ export const FORMS: JamForm[] = [
     ],
     line: '{1|m7} | {4|7}, a bar each',
     what: 'The most common jam there is. The two chords share {1} and {b3}; the only thing that moves is {b7} falling to {6}.',
+    drums: [
+      'Keep the pulse even on the hi-hat or the bell. The two chords sway; the time does not.',
+      'Mark the way back to {1|m7} with the kick, not with a fill.',
+      'Build with the sound before the volume: closed hi-hat, then open, then the ride as the solo climbs.'
+    ],
     roles: {
       rhythm: [
         'Two small shapes a fret apart: {b3} with {b7} over {1|m7}, {b3} with {6} over {4|7}.',
@@ -146,6 +159,11 @@ export const FORMS: JamForm[] = [
     ],
     line: '{1|maj} | {b7|maj} | {4|maj} | {1|maj}',
     what: 'Three major chords and no dominant: the ♭VII chord ({b7|maj}) gives it the open, unresolved rock sound.',
+    drums: [
+      'A plain backbeat, snare on 2 and 4, and the kick where the bass plays.',
+      'Crash on beat 1 when the riff comes round, and nowhere else.',
+      'A fill only in the last bar of four, and land it on the 1.'
+    ],
     roles: {
       rhythm: [
         'Let the chords ring and change on the bar line. As barre chords, {b7|maj} is the {1|maj} shape two frets lower.',
@@ -195,6 +213,11 @@ export const FORMS: JamForm[] = [
     ],
     line: '{1|7} ×4 | {4|7} ×2 | {1|7} ×2 | {5|7} | {4|7} | {1|7} | {5|7}',
     what: 'The form everybody knows. Twelve bars, three chords, and the last two bars (the turnaround) are where the band looks at each other.',
+    drums: [
+      'The shuffle lives on the hi-hat or the ride: long-short, long-short. Keep it the same under everything.',
+      'Bars 9 and 10, {5|7} then {4|7}, are the peak: lift them with the ride or a louder snare.',
+      'A short fill in bar 12 tells everyone where the top is.'
+    ],
     roles: {
       rhythm: [
         'Shuffle on the low strings: the root with its 5th, then with its 6th ({1}+{5}, {1}+{6}), two strokes each.',
@@ -236,6 +259,11 @@ export const FORMS: JamForm[] = [
     ],
     line: '{1|min} | {b7|maj} | {b6|maj} | {5|maj}',
     what: 'Four chords walking down to the dominant. The {5|maj} chord is the only one with a note from outside the natural minor: {7}.',
+    drums: [
+      'Hold one groove through all four chords and let the bass do the falling.',
+      'Half-time, snare on 3, for a quiet chorus; back to 2 and 4 to lift it.',
+      'Mark {5|maj}, the last chord before the top, with an open hi-hat or a crash on the 1 that follows.'
+    ],
     roles: {
       rhythm: [
         'One strum pattern, four chords, a bar each. The pattern is the hook.',
@@ -277,6 +305,11 @@ export const FORMS: JamForm[] = [
     ],
     line: '{1|m7} ×16 | {b2|m7} ×8 | {1|m7} ×8',
     what: 'One chord for sixteen bars, the same thing a half step higher for eight, then back. Nothing tells you where you are except counting.',
+    drums: [
+      'The ride and the hi-hat on 2 and 4 carry the time. Keep the kick light.',
+      'Mark the form: something small every eight bars, something clear going into {b2|m7} and coming out of it.',
+      'Answer the soloist on the snare, in the gaps, quietly.'
+    ],
     roles: {
       rhythm: [
         'Four to the bar, short and quiet, or sit out for a chorus. With one chord, less guitar is more.',
@@ -760,6 +793,7 @@ const UNDER_SOLO: Record<Role, string> = {
   bass: 'Keep the root on 1 and the form clear. Follow the soloist’s volume, not their busyness. Do not solo under a solo.',
   keys: 'Comp in the gaps. If the guitar is comping too, one of you sits out: agree with a look.'
 };
+const DRUMS_UNDER_SOLO = 'Keep the pulse and come down in volume first. Fills only in the gaps between the soloist’s phrases.';
 /** The Jamming sheet of the reference panel: the form in play and each player's job on it, then how a jam is run. */
 export function sheet(S: AppState): ImpSheet {
   const f = formOf(S),
@@ -796,6 +830,7 @@ export function sheet(S: AppState): ImpSheet {
       text: (Object.keys(UNDER_SOLO) as Role[])
         .filter(x => x !== r)
         .map(x => `${roleName(x)}: ${UNDER_SOLO[x]}`)
+        .concat('Drums: ' + DRUMS_UNDER_SOLO)
         .join(' ')
     },
     {
@@ -816,7 +851,7 @@ export function sheet(S: AppState): ImpSheet {
         sel: -1,
         cur: id === r,
         cells: [[[{ b: name }]], f.roles[id as Role].map(l => [fill(l, key)])]
-      }))
+      })).concat({ sel: -1, cur: false, cells: [[[{ b: 'Drums' }]], f.drums.map(l => [fill(l, key)])] })
     : [];
   return {
     title: f ? `Jamming: ${f.name}` : 'Jamming',
@@ -845,6 +880,8 @@ export interface JamNow {
   jams?: SavedJam[];
   name?: string;
   grooves?: Groove[];
+  /** the practice routine, while its clock runs */
+  routine?: JB.RoutineNow | null;
 }
 const chips = (list: string[][], cur: string): ChipItem[] => list.map(([value, label]) => ({ value, label, on: cur === value }));
 const opts = (list: string[][]): Opt[] => list.map(([v, l]): Opt => [v, l]);
@@ -946,6 +983,7 @@ export function controls(S: AppState, now: JamNow): JamTopProps {
     usual: f ? `${f.name} is usually called in ${T.pretty(f.key)}.` : '',
     tempo: P.tempo,
     groove: { value: gi >= 0 ? 'g' + gi : si >= 0 ? 's' + si : '', options: grooves },
+    feel: { value: JB.feelOf(S), options: JB.feelOpts() },
     bass: { value: P.bass, options: opts(BASSLINES) },
     members: JAM_MEMBERS.map(([id, label]) => ({
       id,
@@ -1001,6 +1039,7 @@ export function controls(S: AppState, now: JamNow): JamTopProps {
     undo: !!now.undo,
     head: f ? `${role} on ${f.name}` : '',
     lines: roleLines(S),
+    routine: JB.routineLine(now.routine),
     saved: (now.jams || []).map((j, i) => ({
       i: String(i),
       name: j.name,

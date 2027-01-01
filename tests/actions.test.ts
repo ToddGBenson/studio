@@ -638,6 +638,50 @@ describe('the Jam page', () => {
     expect(plain(a.S)).toEqual(cleared);
     expect(ACTS.jamUndo(a.M)).toBe(false);
   });
+  it('a feel sets the groove and the bass line, keeps the chords and the tempo, and Undo puts both back', () => {
+    const a = jm({}, { tempo: 77, bass: 'walking' });
+    const groove = a.S.groove.name,
+      items = plain(a.S.prog.items);
+    a.run('jamfeel', 'nope');
+    expect([a.S.groove.name, a.S.prog.bass]).toEqual([groove, 'walking']);
+    a.S.jam.parts.bass = 'std';
+    a.run('jamfeel', 'mysterious');
+    expect([a.S.groove.name, a.S.prog.bass, a.S.jam.parts.bass, a.S.prog.tempo]).toEqual(['Floor-tom rock', 'pedal', '', 77]);
+    expect(plain(a.S.prog.items)).toEqual(items);
+    expect(a.said('playProg').length).toBe(0);
+    a.run('jamundo');
+    expect([a.S.groove.name, a.S.prog.bass, a.S.jam.parts.bass]).toEqual([groove, 'walking', 'std']);
+    // a band that is playing starts again with the feel
+    a.W.now.playing = 'prog';
+    a.run('jamfeel', 'funky');
+    expect([a.S.groove.name, a.S.prog.bass]).toEqual(['Funk 16ths', 'funk']);
+    expect(a.said('playProg').length).toBe(1);
+  });
+  it('the reference sheets of the Jam page are its own, and the routine’s clock starts, moves on and stops', () => {
+    const a = jm();
+    a.run('isheet', 'feel');
+    expect([a.S.jam.sheet, a.S.imp.sheet]).toEqual(['feel', DEF.imp.sheet]);
+    a.run('isheet', 'licks');
+    expect([a.S.jam.sheet, a.S.imp.sheet]).toEqual(['feel', DEF.imp.sheet]);
+    expect(a.M.routine).toBe(0);
+    a.run('jamroutine', 'next');
+    expect(a.M.routine).toBe(0);
+    a.run('jamroutine', 'start');
+    expect(a.M.routine).toBeGreaterThan(0);
+    expect(a.said('playProg').length).toBe(1);
+    const t0 = a.M.routine;
+    a.run('jamroutine', 'next');
+    expect(t0 - a.M.routine).toBeGreaterThanOrEqual(120_000 - 50);
+    a.run('jamroutine', 'go|7');
+    expect(t0 - a.M.routine).toBeGreaterThanOrEqual(14 * 60_000 - 50);
+    a.run('jamroutine', 'next');
+    expect(a.M.routine).toBe(0);
+    a.run('jamroutine', 'go|9');
+    expect(a.M.routine).toBe(0);
+    a.run('jamroutine', 'start');
+    a.run('jamroutine', 'stop');
+    expect(a.M.routine).toBe(0);
+  });
   it('the role, what the band does, what is under you and the count-in take only what is offered', () => {
     const a = jm(),
       parts = plain(a.S.prog.parts),
@@ -2302,6 +2346,8 @@ describe('matches the original app', () => {
     // the Workshop's switch, the Jam page and the Songwriter's Notebook (their own tests are above)
     'shop',
     'jamgroove',
+    'jamfeel',
+    'jamroutine',
     'jamkeyin',
     'jamkey',
     'jamtlen',

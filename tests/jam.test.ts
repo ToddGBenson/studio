@@ -8,7 +8,19 @@ import * as PG from '../src/prog';
 import * as SH from '../src/shapes';
 import { T } from '../src/theory';
 import { clone, DEF, loadState, cleanJams, cleanSaved, type AppState } from '../src/state';
-import { BASSLINES, COMPS, GROOVES, IMP_DRILLS, IMP_SHEETS, JAM_BANDS, JAM_FORMS, JAM_ROLES, PRESETS, TRACKS } from '../src/data';
+import {
+  BASSLINES,
+  COMPS,
+  GROOVES,
+  IMP_DRILLS,
+  IMP_SHEETS,
+  JAM_BANDS,
+  JAM_FORMS,
+  JAM_ROLES,
+  JAM_SHEETS,
+  PRESETS,
+  TRACKS
+} from '../src/data';
 
 /** The settings with a form loaded the way the page loads it; key: another key to play it in. */
 function st(id: string, over: Partial<AppState> = {}, jam: Partial<AppState['jam']> = {}, key?: string): AppState {
@@ -742,18 +754,23 @@ describe('the page and the sheet', () => {
     IM.top(st('blues'), now).bars.forEach(b => expect(b.tag).toBe(''));
   });
   it('the Jamming sheet: each player’s three lines for the form in play, and how a jam is run', () => {
-    // it is the Jam page's one sheet, and no longer one of the Improvise sheets
+    // it is the Jam page's first sheet, and not one of the Improvise sheets
     expect(IMP_SHEETS.map(s => s[0])).not.toContain('jam');
     expect(loadState({ imp: { sheet: 'jam' } }).imp.sheet).toBe(DEF.imp.sheet);
     const S = st('dorian', {}, { role: 'keys' });
     const r = IM.ref(S, now, true),
       b = r.body;
-    expect([r.sheet, r.sheets.length]).toEqual(['jam', 0]);
+    expect([r.sheet, r.sheets.length]).toEqual(['jam', JAM_SHEETS.length]);
     expect(b.title).toBe('Jamming: Two-chord Dorian');
     expect(b.intro).toContain('Am7 | D7, a bar each');
-    expect(b.table!.rows.map(r => text(r.cells[0]))).toEqual(JAM_ROLES.map(r => text([[{ b: r[1] }]])));
+    // a row for each chair the player can take, then the drummer's
+    expect(b.table!.rows.map(r => text(r.cells[0]))).toEqual(
+      JAM_ROLES.map(r => r[1])
+        .concat('Drums')
+        .map(n => text([[{ b: n }]]))
+    );
     b.table!.rows.forEach(r => expect(r.cells[1].length).toBe(3));
-    expect(b.table!.rows.map(r => r.cur)).toEqual([false, false, false, true]);
+    expect(b.table!.rows.map(r => r.cur)).toEqual([false, false, false, true, false]);
     const heads = b.tips!.map(t => t.head).join(' | ');
     [
       'Call the tune',

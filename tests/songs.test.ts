@@ -772,6 +772,8 @@ describe('songs of the build before sections (99c4e80)', () => {
       const jam = { ...(x.jam as Record<string, unknown>) },
         out: Record<string, unknown> = { ...x, nb: null, jam };
       delete jam.parts;
+      // (and the sheet of the Jam page's reference panel: it loads as Jamming)
+      delete jam.sheet;
       delete out.sm;
       return out;
     };

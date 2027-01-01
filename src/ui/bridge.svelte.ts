@@ -17,6 +17,7 @@ import type {
   MidProps,
   HeadProps,
   StepGridProps,
+  CheatProps,
   DrumsPanelProps,
   ImpTopProps,
   ShopTabsProps,
@@ -140,6 +141,7 @@ const chords = $state<ChordsPanelProps>({
   chordName: '',
   fits: []
 });
+const NO_CHEAT: CheatProps = { title: '', head: ['', '', ''], rows: [], habits: [], foot: '' };
 const prog = $state<ProgPanelProps>({
   mine: { progs: [], shapes: [], grooves: [], total: 0 },
   active: false,
@@ -149,7 +151,7 @@ const prog = $state<ProgPanelProps>({
   mix: {
     strips: [],
     tabs: [],
-    body: { kind: 'bass', lines: [], note: '' },
+    body: { kind: 'bass', lines: [], note: '', job: '', cheat: NO_CHEAT },
     sound: { part: 'bass', presets: [], mine: [], note: '', ctls: [], name: '' },
     rhythm: null
   },
@@ -173,7 +175,16 @@ const vpop = $state<ChordPopProps>({
 const mid = $state<MidProps>({ page: '', rep: null, rig: null, setup: null, lib: null, mix: null, tempo: 100, back: '', helpAt: '' });
 const head = $state<HeadProps>({ title: '', kind: '', sub: '', over: null, pills: [], minor: false });
 const steps = $state<StepGridProps>({ active: false, group: 4, groups: [] });
-const drums = $state<DrumsPanelProps>({ active: false, shown: [], show: [], grid: [], kits: [], feels: [], name: '', saved: [] });
+const drums = $state<DrumsPanelProps>({
+  active: false,
+  shown: [],
+  show: [],
+  grid: [],
+  kits: [],
+  feels: [],
+  name: '',
+  saved: []
+});
 const impTop = $state<ImpTopProps>({
   active: false,
   keyName: '',
